@@ -9,7 +9,7 @@ var showing = Vector2(1920, 100)
 
 func _ready() -> void:
 	visible = false
-	container.size = hidden
+	container.set_deferred("size", hidden)
 	#await get_tree().create_timer(5).timeout
 	#activate("Hello there! Press X to run.")
 

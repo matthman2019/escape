@@ -1,0 +1,17 @@
+extends StoryArea
+
+func onTrigger():
+	var d = Globals.dialog
+	var akzi = d.akzi
+	var miniMan = d.miniMan
+	Globals.setAllMinifigureMovement(false)
+	await Globals.akzi.flickerIn(false)
+	await d.dialog(akzi, "Hello there! (Press Z to advance dialog)")
+	await d.dialog(miniMan, "Hello")
+	await d.dialogNoWaitForKey(akzi, 'My name is Akzi! I\'m an AI created specifically for the purpose of being a "dungeon master" or "Navi" of sorts for this station! It\'s nice to meet you! See you later! Bye Bye! Have a nice day!')
+	await Globals.akzi.flickerOut()
+	await get_tree().create_timer(3.0).timeout
+	await d.dialog(miniMan, "...")
+	await d.dialog(miniMan, "Okay.")
+	Globals.setAllMinifigureMovement(true)
+	Story.advanceStory()

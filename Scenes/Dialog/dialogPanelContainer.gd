@@ -17,6 +17,9 @@ var textDispId: int = 0
 @onready var nathan = preload("res://assets/icons/Nathan.jpg")
 @onready var boi = preload("res://assets/icons/Boi3.png")
 '''
+@onready var miniMan = preload("res://Assets/Images/dialogIcons/Mini Man.svg")
+@onready var akzi = preload("res://Assets/Images/dialogIcons/Akzi.png")
+
 signal keyPressed
 signal keyReleased
 var spaceDown: bool = false
@@ -124,8 +127,9 @@ func _ready():
 	await dialog(deo, "I am unsure how to respond, so I will use ChatGPT:")
 	await dialog(deo, "The quiet resilience of moss is one of nature’s most overlooked marvels, thriving in places where other plants struggle and transforming forgotten corners into soft, green tapestries. Unlike towering trees or vibrant flowers that demand attention, moss grows patiently and persistently, spreading across stones, tree trunks, and damp soil with a kind of understated determination. It doesn’t rely on deep roots or elaborate structures; instead, it absorbs moisture directly through its leaves, making it remarkably adaptable in environments ranging from dense forests to urban sidewalks. This simplicity is deceptive, however, because moss plays a crucial ecological role—retaining water, preventing soil erosion, and even helping to create new soil over time by breaking down rock surfaces. In many ways, moss embodies a slower, quieter rhythm of life, one that contrasts sharply with the fast-paced world humans have constructed. It invites a closer look, rewarding those who pause long enough to notice the intricate patterns and textures that form miniature landscapes beneath their feet. Perhaps there’s something to learn from moss: a reminder that growth doesn’t always have to be loud or visible to be meaningful, and that persistence, even in the smallest forms, can leave a lasting impact on the world.")
 	'''
-	if get_parent() == get_tree().current_scene:
+	if self == get_tree().current_scene:
 		print("I am the root node")
-		#print(await choice(deo, "Am I locked in?", ["Yes", "No", "I'm not sure", "I don't care"]))
+		await dialog(miniMan, "Who are you?")
+		await dialog(akzi, "My name is Akzi. The quiet resilience of moss is one of nature’s most overlooked marvels, thriving in places where other plants struggle and transforming forgotten corners into soft, green tapestries. Unlike towering trees or vibrant flowers that demand attention, moss grows patiently and persistently, spreading across stones, tree trunks, and damp soil with a kind of understated determination. It doesn’t rely on deep roots or elaborate structures; instead, it absorbs moisture directly through its leaves, making it remarkably adaptable in environments ranging from dense forests to urban sidewalks. This simplicity is deceptive, however, because moss plays a crucial ecological role—retaining water, preventing soil erosion, and even helping to create new soil over time by breaking down rock surfaces. In many ways, moss embodies a slower, quieter rhythm of life, one that contrasts sharply with the fast-paced world humans have constructed. It invites a closer look, rewarding those who pause long enough to notice the intricate patterns and textures that form miniature landscapes beneath their feet. Perhaps there’s something to learn from moss: a reminder that growth doesn’t always have to be loud or visible to be meaningful, and that persistence, even in the smallest forms, can leave a lasting impact on the world.")
 	else:
 		visible = false

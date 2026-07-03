@@ -1,13 +1,5 @@
 @tool
-class_name Minifigure extends CharacterBody2D
-
-
-@export var trigger_redraw : bool = false:
-	set(value):
-		queue_redraw()
-@export var fists : bool = false
-
-@onready var SFX = $"../SFX"
+class_name Player extends Minifigure
 
 signal obtainCollectible
 
@@ -21,10 +13,11 @@ var gravityPower: float = 50
 var wallholdMaxSpeed: float = 100
 
 var onGround: bool = true
+var timeSinceOnGround: float = 0
+var coyoteJumpTime: float = 0.3
 var walking: bool = true
 var walkDirection: int = 0 # -1 is left, 1 is right, 0 is neither
-var lastWalkDirection: int = 0
-var canWalk: bool = true
+var lastWalkDirection: int = 1 # may need to be changed when saving is addedF
 var skidStopping: bool = false
 var running: bool = true
 var runJumping: bool = false
@@ -32,19 +25,17 @@ var runJumpSpeedThreshold: int = 200
 var wallHolding: bool = false
 var wallJumpFreeze: bool = false
 
-
 var watchEnabled: bool = true
-var auraColor: Color = Color.BLACK # black means no aura
+# var auraColor: Color = Color.BLACK # black means no aura
 
 
-@export var inspector_velocity: Vector2 = Vector2.ZERO:
-	set(value):
-		velocity = inspector_velocity
-		inspector_velocity = Vector2.ZERO
-
-# Called when the node enters the scene tree for the first time.
+# _ready is just binding to signals and loading.
+# we also mark ourselves as the player in Globals.
 func _ready() -> void:
 	obtainCollectible.connect(_getCollectible)
+	loadSave()
+	Save.updateSaveVariables.connect(updateSave)
+	Globals.player = self
 
 ## applies acceleration to velocity.
 func _apply_vectors(_delta: float):
@@ -112,6 +103,7 @@ func _startWalljumpFreeze():
 func _backOnGround():
 	onGround = true
 	runJumping = false
+	timeSinceOnGround = 0
 	
 
 ## clamps velocity to given value, both positive and negative.
@@ -133,58 +125,71 @@ func _processWalk(input_x: float):
 	else:
 		walking = false
 		walkDirection = 0
-	
+
+func updateSave():
+	Save.obtainedBoost = obtainedBoost
+	Save.obtainedHiJump = obtainedHiJump
+	Save.playerPosition = position
+func loadSave():
+	obtainedBoost = Save.obtainedBoost
+	obtainedHiJump = Save.obtainedHiJump
+	position = Save.playerPosition
 
 @onready var boostProgressBar = $"../UI/Control/BoostReloadBar"
 var boosting: bool = false
 var boostAnimFreeze = false
 var boostRecharge: float = 2.0
 var hiJumpRecharge: float = 2.0
-var obtainedBoost: bool = true # when saving is made, this will need to be changed
-var obtainedHiJump: bool = true
+var obtainedBoost: bool = false # when saving is made, this will need to be changed
+var obtainedHiJump: bool = false # same
 ## how long one has to hold for boost to become hi jump
 var highJumpTime: float = .5
 var boostHeld: float = 0
+var boostChargeLevel: int = 0
 func _tallyBoostHoldTime(delta: float):
-	if (not boosting) and (not Input.is_action_pressed("boost")):
-		if boostHeld > 0: _applyBoost(boostHeld) # make sure this finishes running before boostheld is set to zero
+	if boosting:
+		return
+	if not Input.is_action_pressed("boost"):
+		if boostHeld > 0: _applyBoost()
 		boostHeld = 0
 	else:
 		boostHeld += delta
-		if boostHeld < highJumpTime:
+		if obtainedBoost:
 			auraColor = Color.YELLOW
+			boostChargeLevel = 1
+			if boostHeld > highJumpTime and obtainedHiJump:
+				auraColor = Color.GREEN
+				boostChargeLevel = 2
 		else:
-			auraColor = Color.GREEN
-func _applyBoost(boostHoldDuration: float):
+			auraColor = Color.BLACK
+			boostChargeLevel = 0
+
+## Apply Boost (or Hi Jump)
+func _applyBoost():
 	if boosting:
 		return
 	boosting = true
-	if boostHoldDuration < highJumpTime:
-		if walkDirection == 1:
-			velocity.x += 3000
-		elif walkDirection == -1:
+	if boostChargeLevel == 1:
+		if lastWalkDirection == 1:
+			velocity.x += 3000 ## This is boost power
+		elif lastWalkDirection == -1:
 			velocity.x -= 3000
-		boostProgressBar.showReload(boostRecharge)
 		_startBoostAnimFreeze()
 		_playBoostSoundEffect()
-		await get_tree().create_timer(boostRecharge).timeout
-		boosting = false
-	else:
-		velocity.y -= 1500
-		
-		boostProgressBar.showReload(hiJumpRecharge)
+		_startBoostReload(boostRecharge)
+	elif boostChargeLevel == 2:
+		velocity.y = -1700 ## This is hi jump power
 		_startHiJumpAura()
 		_playBoostSoundEffect()
-		await get_tree().create_timer(hiJumpRecharge).timeout
+		_startBoostReload(hiJumpRecharge)
+	else:
 		boosting = false
-		''' # shift tab this to boost in current direction
-		if walkDirection:
-			velocity += Vector2.from_angle(velocity.angle()) * 3000'''
-	'''else:
-		boosting = false
-		return'''
-
-	
+		return
+func _startBoostReload(time: float):
+	boosting = true
+	boostProgressBar.showReload(time)
+	await get_tree().create_timer(time).timeout
+	boosting = false
 func _startBoostAnimFreeze():
 	if boostAnimFreeze:
 		return
@@ -217,6 +222,14 @@ func _getCollectible(collectibleName: Globals.Collectibles):
 			pass
 	collectibleAquisition.activate(Globals.CollectibleNameOnAquisition[collectibleName])
 
+## Sets the necessary variables when movement is disabled
+func _handleDisabledMovement():
+	_clampVelocity(maxWalkSpeed)
+	running = false
+	walking = false
+	walkDirection = 0
+	boostChargeLevel = 0
+
 ## Process inputs into walking or jumping.
 func _processInputs(delta: float):
 	# watch switch
@@ -224,11 +237,8 @@ func _processInputs(delta: float):
 		watchEnabled = not watchEnabled
 	
 	## HEY! DON'T PUT NON-WALKING INPUTS UNDER THIS!!!
-	if not canWalk: # if we can't walk, return, but still clamp our velocity.
-		if running:
-			_clampVelocity(maxRunSpeed)
-		else:
-			_clampVelocity(maxWalkSpeed)
+	if not canMove: # if we can't walk, return, but still clamp our velocity.
+		_handleDisabledMovement()
 		return
 	
 	var input_dir := Input.get_vector("left", "right", "up", "down") * walkSpeed
@@ -241,13 +251,8 @@ func _processInputs(delta: float):
 	if input_dir.y < 0:
 		jump()
 	
-	# boost (might not be in final game)
-	'''
-	if Input.is_action_just_pressed("boost"):
-		_applyBoost()
-	'''
+	# boost
 	_tallyBoostHoldTime(delta)
-	
 	
 
 func _faceRight():
@@ -323,6 +328,12 @@ func _isValueInRange(value: float, center: float, margin: float) -> bool:
 	var max_val = center + margin
 	return value >= min_val and value <= max_val
 
+func _setStartingPhysicsVariables(delta: float):
+	wallHolding = false # we assume we're not wallholding every frame
+	timeSinceOnGround += delta
+	if timeSinceOnGround > coyoteJumpTime: # coyote jump
+		onGround = false
+
 const HALFPI = PI/2
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -336,8 +347,7 @@ func _physics_process(delta: float) -> void:
 	#var stored_velocity: Vector2 = velocity
 	move_and_slide()
 	
-	wallHolding = false # we assume we're not wallholding every frame
-	onGround = false
+	_setStartingPhysicsVariables(delta)
 	
 	for i in get_slide_collision_count():
 		var collision : KinematicCollision2D = get_slide_collision(i)
@@ -347,13 +357,13 @@ func _physics_process(delta: float) -> void:
 		var tileRID = collision.get_collider_rid()
 		var layer = PhysicsServer2D.body_get_collision_layer(tileRID)
 		var normalAngle = collision.get_normal().angle() * -1
-		
-		if layer == 1 and _isValueInRange(normalAngle, HALFPI, floor_max_angle):
-			_backOnGround() # go back on ground
-		elif is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI):
-			wallHolding = true
+		if layer == 1:
+			if _isValueInRange(normalAngle, HALFPI, floor_max_angle):
+				_backOnGround() # go back on ground
+			elif is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI):
+				wallHolding = true
 
-@onready var skeleton = $Skeleton2D
+# @onready var skeleton = $Skeleton2D
 func _draw() -> void:
 	var drawAura : bool = auraColor != Color.BLACK and not Engine.is_editor_hint()
 	# recursively draw limbs
@@ -391,4 +401,5 @@ func _draw() -> void:
 	draw_lines_to_children.call(hip, hip.position, 0, draw_lines_to_children)
 	
 	#draw_circle(Vector2.ZERO, 20.0, Color.BLACK)
-	#draw_line(Vector2.ZERO, Vector2(0, 100), Color.BLACK, 10, true)
+	#draw_line(Vector2.ZERO, Vector2(0, 100), Color.BLACK, 10, true
+	

@@ -5,6 +5,7 @@ class_name Collectible extends Sprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	texture = Globals.CollectibleTextures[collectibleType]
+	hideIfObtained()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -13,10 +14,10 @@ func _process(_delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	var minifigureParent = body
-	while minifigureParent != get_tree().root and minifigureParent is not Minifigure:
+	while minifigureParent != get_tree().root and minifigureParent is not Player:
 		print(minifigureParent)
 		minifigureParent = minifigureParent.get_parent()
-	if minifigureParent is not Minifigure:
+	if minifigureParent is not Player:
 		print("Not a minifigure!")
 		return
 
@@ -27,3 +28,15 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	while get_tree().paused:
 		await get_tree().process_frame
 	visible = false
+
+## If we've already gotten this powerup (i.e. we loaded the game), hide
+func hideIfObtained():
+	var hideSelf = func():
+		visible = false
+		$Area2D/CollisionShape2D.set_deferred("disabled", true)
+	
+	var c = Globals.Collectibles
+	if Save.obtainedBoost and collectibleType == c.BOOST:
+		hideSelf.call()
+	elif Save.obtainedHiJump and collectibleType == c.HIJUMP:
+		hideSelf.call()

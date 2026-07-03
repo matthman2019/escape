@@ -33,11 +33,11 @@ var CollectibleNames : Array[String] = [
 ]
 
 var CollectibleNameOnAquisition : Array[String] = [
-	"Boost - while running, activate by pressing Z",
+	"Boost - hold Z to charge, release Z for a speed boost",
 	"Mag Rail - Tell the developers to add this!",
 	"Grappler - This item should be unobtainable. Please contact the developers!",
 	"Board - Tell the developers to add this!",
-	"Hi Jump - while standing still, activate by pressing Z",
+	"Hi Jump - hold Z for even longer to jump high",
 	"Fire Suit - Tell the developers to add this!",
 	"Spin Slash - Tell the developers to add this!",
 	"Slide - Tell the developers to add this!",
@@ -70,3 +70,32 @@ func _getTexture(_name: String) -> Texture2D:
 	_getTexture("smash.svg"),
 	_getTexture("spark.svg")
 ]
+
+
+# now for actual variables
+## a shortcut to the player.
+var player: Player
+## a shortcut to Akzi.
+var akzi: Akzi
+
+## a shortcut to the dialog canvaslayer.
+var dialog: DialogLayer
+
+## Makes all minifigures unable (or able) to move.
+func setAllMinifigureMovement(canMove: bool = true):
+	for minifigure in get_tree().current_scene.find_children("*", "Minifigure", true):
+		minifigure.canMove = canMove
+		print(minifigure)
+
+func _ready():
+	pass
+	'''
+	await get_tree().create_timer(1.0).timeout
+	setAllMinifigureMovement(false)
+	await dialog.dialog(dialog.miniMan, "Hey there! The name's mini man.")
+	setAllMinifigureMovement(true)
+	'''
+
+func _process(_delta: float):
+	if Input.is_action_just_pressed("OpenSave"):
+		OS.shell_show_in_file_manager(ProjectSettings.globalize_path("user://Saves"))
