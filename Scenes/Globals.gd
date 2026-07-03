@@ -50,7 +50,7 @@ var CollectibleNameOnAquisition : Array[String] = [
 const powerupBase = "res://Assets/Images/powerups/"
 const _zip := preload("res://Assets/Images/powerups/zip.svg")
 func _getTexture(_name: String) -> Texture2D:
-	if not FileAccess.file_exists(powerupBase + _name):
+	if not FileAccess.file_exists(powerupBase + _name + ".import"):
 		return _zip
 	else:
 		return load(powerupBase + _name)
