@@ -7,6 +7,8 @@ var awaitVariableUpdateTime = 1 # Time for scripts to update variables
 ## fires when the save file has been loaded
 signal FinishedLoading
 var finishedLoading: bool = false
+# whether we're loading from a save file or just re-loading from a room change
+var loadingFromRoomChange: bool = false
 
 # story variables
 @warning_ignore("unused_private_class_variable")
@@ -14,7 +16,7 @@ var _storyChapter: int = 0
 @warning_ignore("unused_private_class_variable")
 var _storySection: float = 0.0
 
-var currentRoom
+var currentRoom: Globals.Rooms = Globals.Rooms.TheZone
 var playerPosition: Vector2 = Vector2(2939, 858)
 
 # player powerup obtains
@@ -24,7 +26,15 @@ var obtainedHiJump: bool = false
 var autosaveTime: int = 45
 @export var playtime: float = 1.0
 
-# Called when the node enters the scene tree for the first time.
+## Variables that don't need to be written to save.
+## It's a hashmap since godot doesn't have hash sets.
+var variablesToIgnore = {
+	"awaitVariableUpdateTime"=true,
+	"finishedLoading"=true,
+	"loadingFromRoomChange"=true,
+	"variablesToIgnore"=true, # I'm so meta, even this acronym
+}
+
 func _ready() -> void:
 	loadSave()
 	# set up timer autosave
@@ -39,7 +49,7 @@ func getSaveDictionary() -> Dictionary:
 	var returnDict : Dictionary = {}
 	for prop in get_property_list():
 		var propName = prop["name"]
-		if propName == "autosaveTime" or propName == "awaitVariableUpdateTime":
+		if propName in variablesToIgnore:
 			continue
 		if prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			var value = get(propName)
@@ -56,6 +66,8 @@ func loadSaveDictionary(dict: Dictionary):
 
 const dirPath = "user://Saves"
 const path = "user://Saves/save.json"
+const backupPath = "user://Saves/backupSave.json"
+## Saves the game.
 func save() -> void:
 	updateSaveVariables.emit()
 	
@@ -96,7 +108,14 @@ func loadSave():
 	# let the world know we've loaded
 	FinishedLoading.emit()
 	finishedLoading = true
-	
+
+func makeSaveBackup():
+	var error = DirAccess.copy_absolute(path, backupPath)
+	if error == OK:
+		print("Backup made successfully")
+	else:
+		print("Failed to make backup! Error code: ", error)
+
 func _process(delta: float):
 	playtime += delta
 # on close

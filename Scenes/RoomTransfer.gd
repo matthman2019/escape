@@ -1,0 +1,27 @@
+extends Node
+
+var roomComingFrom: Globals.Rooms
+var roomGoingTo: Globals.Rooms
+
+## Fires as a warning that we're switching rooms
+signal ChangingRoomsAlert(targetRoom: Globals.Rooms)
+
+func _ready() -> void:
+	ChangingRoomsAlert.connect(roomChange)
+
+func roomChange(targetRoom: Globals.Rooms):
+	var currentScene = get_tree().current_scene
+	if currentScene is not Room:
+		roomComingFrom = Globals.Rooms.ErrorRoom
+		print("Current scene isn't a Room! What the heck?!?")
+		print("Current Scene: ", currentScene)
+		print("Going to the Error Room")
+		return
+	assert(currentScene is Room)
+	roomComingFrom = currentScene.roomName
+	roomGoingTo = targetRoom
+	Save.loadingFromRoomChange = true
+	Save.currentRoom = targetRoom
+	
+	get_tree().change_scene_to_file(Globals.roomPaths[targetRoom])
+	Save.save()

@@ -133,7 +133,15 @@ func updateSave():
 func loadSave():
 	obtainedBoost = Save.obtainedBoost
 	obtainedHiJump = Save.obtainedHiJump
-	position = Save.playerPosition
+	if Save.loadingFromRoomChange:
+		print("Player: Going to Entry Point")
+		for entryPoint: EntryPoint in get_parent().find_children("*", "EntryPoint", true):
+			if entryPoint.roomComingFrom == Save.currentRoom:
+				position = entryPoint.position
+				print("Found entry point and moved to it!")
+				break
+	else:
+		position = Save.playerPosition
 
 @onready var boostProgressBar = $"../UI/Control/BoostReloadBar"
 var boosting: bool = false

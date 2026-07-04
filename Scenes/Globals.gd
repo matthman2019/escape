@@ -72,6 +72,22 @@ func _getTexture(_name: String) -> Texture2D:
 ]
 
 
+# rooms
+enum Rooms {
+	ErrorRoom,
+	TheZone,
+	TheMain,
+}
+## give this array the enum index of the room, and it'll give you the path back.
+## This must be updated every time a new room is added.
+var roomPaths: Array[String] = [
+	"res://Scenes/Rooms/Error Room/ErrorRoom.tscn",
+	"res://Scenes/Rooms/The Zone/The Zone.tscn",
+	"res://Scenes/Rooms/The Main/The Main.tscn",
+	
+]
+
+
 # now for actual variables
 ## a shortcut to the player.
 var player: Player
@@ -85,7 +101,6 @@ var dialog: DialogLayer
 func setAllMinifigureMovement(canMove: bool = true):
 	for minifigure in get_tree().current_scene.find_children("*", "Minifigure", true):
 		minifigure.canMove = canMove
-		print(minifigure)
 
 func _ready():
 	pass

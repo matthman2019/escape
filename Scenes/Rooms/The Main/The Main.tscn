@@ -1,0 +1,190 @@
+[gd_scene format=4 uid="uid://bsk5t12vfkhvq"]
+
+[ext_resource type="Script" uid="uid://d01dkkn2sdcab" path="res://Scenes/Rooms/Room.gd" id="1_qcmis"]
+[ext_resource type="Texture2D" uid="uid://s3jydvxx4qxi" path="res://Assets/Images/window.png" id="2_2pomx"]
+[ext_resource type="Texture2D" uid="uid://bus7je3pogidc" path="res://Assets/Images/bettertile.png" id="3_ji76l"]
+[ext_resource type="Texture2D" uid="uid://bqk6iswi8n13n" path="res://Assets/Images/stair.png" id="4_6as3i"]
+[ext_resource type="Script" uid="uid://4da38bwkl426" path="res://Scenes/Rooms/Camera.gd" id="5_dfcb1"]
+[ext_resource type="Script" uid="uid://b0lctxly3w01n" path="res://Scenes/Rooms/musicPlayer.gd" id="6_53l3e"]
+[ext_resource type="Script" uid="uid://2ulfp84tc4cy" path="res://Scenes/Rooms/SFX.gd" id="7_0dfse"]
+[ext_resource type="PackedScene" uid="uid://dlarx6osmcfeu" path="res://Scenes/Collectible/powerup.tscn" id="8_putw7"]
+[ext_resource type="PackedScene" uid="uid://cwq2pv6fxydcf" path="res://Scenes/Player/Player.tscn" id="9_64rng"]
+[ext_resource type="PackedScene" uid="uid://cydpehr5gat0c" path="res://Scenes/Akzi/akzi.tscn" id="10_byl3k"]
+[ext_resource type="Script" uid="uid://ddvbyu0ltirhe" path="res://Scenes/CollectibleAquisition.gd" id="11_6jyia"]
+[ext_resource type="StyleBox" uid="uid://car8r5unomh8l" path="res://Assets/text_stylebox.tres" id="12_fay2f"]
+[ext_resource type="AudioStream" uid="uid://dn7yuo5mdm1oy" path="res://Assets/Audio/sfx/Metroid_ Zero Mission Music - Item Acquisition Fanfare.mp3" id="13_jj6ne"]
+[ext_resource type="Texture2D" uid="uid://baw3n8m3j1mpp" path="res://Assets/Images/progressBackground.svg" id="14_5io5k"]
+[ext_resource type="Texture2D" uid="uid://cd10ixor2um2w" path="res://Assets/Images/progressForeground.svg" id="15_nf7tm"]
+[ext_resource type="Script" uid="uid://0w7kjrh4tidk" path="res://Scenes/Rooms/ReloadTimerBar.gd" id="16_482eb"]
+[ext_resource type="PackedScene" uid="uid://ce7uiaq3jd2ar" path="res://Scenes/Dialog/dialog.tscn" id="17_tqx7x"]
+[ext_resource type="PackedScene" uid="uid://b1sr74fw1cpjx" path="res://Scenes/RoomChanges/EntryPoint.tscn" id="18_ominp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_erwvk"]
+texture = ExtResource("2_2pomx")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v1gob"]
+texture = ExtResource("3_ji76l")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2w5on"]
+texture = ExtResource("4_6as3i")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_jw32o"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 7
+sources/1 = SubResource("TileSetAtlasSource_v1gob")
+sources/0 = SubResource("TileSetAtlasSource_erwvk")
+sources/2 = SubResource("TileSetAtlasSource_2w5on")
+
+[node name="The Main" type="Node2D" unique_id=407698587]
+script = ExtResource("1_qcmis")
+roomName = 2
+
+[node name="Tilemaps" type="Node2D" parent="." unique_id=259329708]
+
+[node name="Ground" type="TileMapLayer" parent="Tilemaps" unique_id=1362988587]
+z_index = -2
+tile_map_data = PackedByteArray("AAAnAA8AAQAAAAAAAAAnABAAAQAAAAAAAAAoAA8AAQAAAAAAAAAoABAAAQAAAAAAAAApAA8AAQAAAAAAAAApABAAAQAAAAAAAAAqAA8AAQAAAAAAAAAqABAAAQAAAAAAAAArAA8AAQAAAAAAAAArABAAAQAAAAAAAAAsAA8AAQAAAAAAAAAsABAAAQAAAAAAAAAtAA8AAQAAAAAAAAAtABAAAQAAAAAAAAAuAA8AAQAAAAAAAAAuABAAAQAAAAAAAAAvAA8AAQAAAAAAAAAvABAAAQAAAAAAAAAwAA8AAQAAAAAAAAAwABAAAQAAAAAAAAAxAA8AAQAAAAAAAAAxABAAAQAAAAAAAAAyAA8AAQAAAAAAAAAyABAAAQAAAAAAAAAzAA8AAQAAAAAAAAAzABAAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_jw32o")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1170979281 node_paths=PackedStringArray("target")]
+position = Vector2(960, 540)
+zoom = Vector2(0.6, 0.6)
+script = ExtResource("5_dfcb1")
+target = NodePath("../Player")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=326491148]
+script = ExtResource("6_53l3e")
+
+[node name="SFX" type="Node2D" parent="." unique_id=154523738]
+script = ExtResource("7_0dfse")
+
+[node name="SFX" type="AudioStreamPlayer" parent="SFX" unique_id=1387268003]
+
+[node name="SpeedBooster" parent="." unique_id=433619404 instance=ExtResource("8_putw7")]
+z_index = 1
+position = Vector2(3232, 928)
+
+[node name="Player" parent="." unique_id=1884260778 instance=ExtResource("9_64rng")]
+position = Vector2(2939, 858)
+
+[node name="LShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="1" unique_id=1068731601]
+scale = Vector2(0.9998418, 0.9998418)
+
+[node name="LArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/LShoulder" index="0" unique_id=31474933]
+scale = Vector2(0.9998738, 0.9998738)
+
+[node name="RShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="2" unique_id=1668157178]
+scale = Vector2(1.00007, 1.00007)
+
+[node name="RArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/RShoulder" index="0" unique_id=702959334]
+scale = Vector2(0.9999015, 0.9999015)
+
+[node name="LHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="1" unique_id=1380781554]
+scale = Vector2(1.0000395, 1.0000395)
+
+[node name="LLeg" parent="Player/Skeleton2D/Hip/LHip" index="0" unique_id=1228076491]
+scale = Vector2(0.99999285, 0.99999285)
+
+[node name="LShin" parent="Player/Skeleton2D/Hip/LHip/LLeg" index="0" unique_id=559136609]
+scale = Vector2(0.99985975, 0.99985975)
+
+[node name="RLeg" parent="Player/Skeleton2D/Hip/RHip" parent_id_path=PackedInt32Array(1884260778, 1132701493) index="0" unique_id=1294378950]
+scale = Vector2(0.9998791, 0.9998791)
+
+[node name="RShin" parent="Player/Skeleton2D/Hip/RHip/RLeg" index="0" unique_id=800142636]
+scale = Vector2(0.999947, 0.999947)
+
+[node name="Akzi" parent="." unique_id=1609659097 instance=ExtResource("10_byl3k")]
+position = Vector2(5060, -121)
+
+[node name="CollectibleAquisition" type="CanvasLayer" parent="." unique_id=699767690]
+process_mode = 3
+visible = false
+script = ExtResource("11_6jyia")
+
+[node name="Control" type="Control" parent="CollectibleAquisition" unique_id=24241104]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CollectibleAquisition/Control" unique_id=661538855]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("12_fay2f")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CollectibleAquisition/Control/PanelContainer" unique_id=170506635]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 48
+bbcode_enabled = true
+text = "Boost"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fanfare" type="AudioStreamPlayer" parent="CollectibleAquisition" unique_id=1777624112]
+stream = ExtResource("13_jj6ne")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1176161751]
+
+[node name="Control" type="Control" parent="UI" unique_id=520788606]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoostReloadBar" type="TextureProgressBar" parent="UI/Control" unique_id=1464123609]
+layout_mode = 1
+offset_left = 855.00006
+offset_top = 453.00003
+offset_right = 1367.0001
+offset_bottom = 965.0
+scale = Vector2(0.061627533, 0.061627533)
+value = 50.0
+fill_mode = 4
+texture_under = ExtResource("14_5io5k")
+texture_progress = ExtResource("15_nf7tm")
+tint_progress = Color(1, 1, 0, 1)
+script = ExtResource("16_482eb")
+
+[node name="DialogLayer" parent="." unique_id=850405962 instance=ExtResource("17_tqx7x")]
+visible = false
+
+[node name="StoryAreas" type="Node" parent="." unique_id=1427691314]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=955956089]
+offset_left = 2611.0
+offset_top = 416.0
+offset_right = 3262.0
+offset_bottom = 621.0
+theme_override_font_sizes/normal_font_size = 120
+text = "Heck Yeah!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EntryPoint" parent="." unique_id=1030250591 instance=ExtResource("18_ominp")]
+position = Vector2(2944, 416)
+roomComingFrom = 1
+
+[editable path="Player"]

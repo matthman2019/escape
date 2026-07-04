@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1sr74fw1cpjx"]
+
+[ext_resource type="Script" uid="uid://d08nm0shaehno" path="res://Scenes/RoomChanges/EntryPoint.gd" id="1_q0yt3"]
+
+[node name="EntryPoint" type="Node2D" unique_id=1030250591]
+script = ExtResource("1_q0yt3")

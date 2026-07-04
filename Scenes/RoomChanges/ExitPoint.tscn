@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bc1h0jki1teog"]
+
+[ext_resource type="Script" uid="uid://6l6s2kq77vn7" path="res://Scenes/RoomChanges/ExitPoint.gd" id="1_b3hpo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v68he"]
+size = Vector2(64, 384)
+
+[node name="ExitPoint" type="Area2D" unique_id=1868751487]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_b3hpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1151812120]
+shape = SubResource("RectangleShape2D_v68he")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
