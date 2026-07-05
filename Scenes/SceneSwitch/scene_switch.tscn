@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ckr3koyoiaqbx"]
+
+[ext_resource type="Script" uid="uid://b1k8nym65itqu" path="res://Scenes/SceneSwitch/SceneSwitch.gd" id="1_6721f"]
+[ext_resource type="Script" uid="uid://bxbyip3lg03b0" path="res://Scenes/SceneSwitch/color_rect.gd" id="2_3tffa"]
+
+[node name="SceneSwitch" type="CanvasLayer" unique_id=800875415]
+script = ExtResource("1_6721f")
+
+[node name="Container" type="Control" parent="." unique_id=1423664027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shape" type="Control" parent="Container" unique_id=873728514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_3tffa")
+shapeArray = PackedVector2Array(0, 0, 0, 1080, 1920, 1080, 2200, 0)
+colorArray = PackedColorArray(1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Container" unique_id=377316823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1

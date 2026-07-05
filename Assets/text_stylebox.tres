@@ -1,6 +1,7 @@
 [gd_resource type="StyleBoxFlat" format=3 uid="uid://car8r5unomh8l"]
 
 [resource]
+resource_local_to_scene = true
 bg_color = Color(0, 0.15294118, 0.25882354, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8

@@ -89,13 +89,15 @@ var roomPaths: Array[String] = [
 
 
 # now for actual variables
+# shortcuts
 ## a shortcut to the player.
 var player: Player
 ## a shortcut to Akzi.
 var akzi: Akzi
-
 ## a shortcut to the dialog canvaslayer.
 var dialog: DialogLayer
+## a shortcut to the scene switch animation
+var sceneSwitch: SceneSwitch
 
 ## Makes all minifigures unable (or able) to move.
 func setAllMinifigureMovement(canMove: bool = true):

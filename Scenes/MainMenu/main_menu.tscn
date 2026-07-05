@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://kyvqriqug04t"]
+
+[ext_resource type="StyleBox" uid="uid://car8r5unomh8l" path="res://Assets/text_stylebox.tres" id="1_v763k"]
+[ext_resource type="Script" uid="uid://d1en64po528ou" path="res://Scenes/MainMenu/Title.gd" id="2_0qgbs"]
+[ext_resource type="FontFile" uid="uid://0eah86yhax42" path="res://Assets/Font/Helicopta-YwXj.ttf" id="2_qgdf6"]
+[ext_resource type="Script" uid="uid://i2kp5dg4w82b" path="res://Scenes/MainMenu/play.gd" id="4_0qgbs"]
+
+[node name="Main Menu" type="Control" unique_id=893023603]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1269257923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_v763k")
+
+[node name="Title" type="Control" parent="." unique_id=70405003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0qgbs")
+
+[node name="Mini" type="RichTextLabel" parent="Title" unique_id=1460660981]
+clip_contents = false
+layout_mode = 0
+offset_left = 534.0
+offset_top = 279.71625
+offset_right = 842.0
+offset_bottom = 436.71625
+rotation = -0.2617994
+theme_override_fonts/normal_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/mono_font = ExtResource("2_qgdf6")
+theme_override_font_sizes/normal_font_size = 150
+theme_override_font_sizes/bold_font_size = 150
+theme_override_font_sizes/bold_italics_font_size = 120
+theme_override_font_sizes/italics_font_size = 120
+theme_override_font_sizes/mono_font_size = 120
+text = "Mini"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Man" type="RichTextLabel" parent="Title" unique_id=864932463]
+clip_contents = false
+layout_mode = 0
+offset_left = 897.99994
+offset_top = 181.71625
+offset_right = 1206.0
+offset_bottom = 338.71625
+rotation = -0.2617994
+theme_override_fonts/normal_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/mono_font = ExtResource("2_qgdf6")
+theme_override_font_sizes/normal_font_size = 150
+theme_override_font_sizes/bold_font_size = 150
+theme_override_font_sizes/bold_italics_font_size = 120
+theme_override_font_sizes/italics_font_size = 120
+theme_override_font_sizes/mono_font_size = 120
+text = "Man"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Prelude" type="RichTextLabel" parent="Title" unique_id=1648025358]
+clip_contents = false
+layout_mode = 0
+offset_left = 766.99994
+offset_top = 397.99994
+offset_right = 1041.0
+offset_bottom = 473.99994
+rotation = -0.2617994
+theme_override_fonts/normal_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_font = ExtResource("2_qgdf6")
+theme_override_fonts/bold_italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/italics_font = ExtResource("2_qgdf6")
+theme_override_fonts/mono_font = ExtResource("2_qgdf6")
+theme_override_font_sizes/normal_font_size = 72
+theme_override_font_sizes/bold_font_size = 72
+theme_override_font_sizes/bold_italics_font_size = 72
+theme_override_font_sizes/italics_font_size = 72
+theme_override_font_sizes/mono_font_size = 72
+text = "Prelude"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Play" type="Button" parent="." unique_id=1969298176]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.7138889
+anchor_right = 0.6
+anchor_bottom = 0.8138889
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY
+"
+script = ExtResource("4_0qgbs")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]

@@ -22,6 +22,6 @@ func roomChange(targetRoom: Globals.Rooms):
 	roomGoingTo = targetRoom
 	Save.loadingFromRoomChange = true
 	Save.currentRoom = targetRoom
-	
+	await get_tree().physics_frame
 	get_tree().change_scene_to_file(Globals.roomPaths[targetRoom])
 	Save.save()

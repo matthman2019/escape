@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bus7je3pogidc" path="res://Assets/Images/bettertile.png" id="2_i428u"]
 [ext_resource type="Texture2D" uid="uid://bqk6iswi8n13n" path="res://Assets/Images/stair.png" id="3_j7dao"]
 [ext_resource type="Script" uid="uid://4da38bwkl426" path="res://Scenes/Rooms/Camera.gd" id="4_3odps"]
-[ext_resource type="Script" uid="uid://b0lctxly3w01n" path="res://Scenes/Rooms/musicPlayer.gd" id="5_5pp6r"]
 [ext_resource type="Script" uid="uid://2ulfp84tc4cy" path="res://Scenes/Rooms/SFX.gd" id="6_hrmkt"]
 [ext_resource type="PackedScene" uid="uid://dlarx6osmcfeu" path="res://Scenes/Collectible/powerup.tscn" id="7_hmtf0"]
 [ext_resource type="PackedScene" uid="uid://cwq2pv6fxydcf" path="res://Scenes/Player/Player.tscn" id="9_mjrho"]
@@ -17,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cd10ixor2um2w" path="res://Assets/Images/progressForeground.svg" id="15_ucnxq"]
 [ext_resource type="Script" uid="uid://0w7kjrh4tidk" path="res://Scenes/Rooms/ReloadTimerBar.gd" id="16_g0b6v"]
 [ext_resource type="PackedScene" uid="uid://ce7uiaq3jd2ar" path="res://Scenes/Dialog/dialog.tscn" id="17_n1rox"]
+[ext_resource type="PackedScene" uid="uid://ckr3koyoiaqbx" path="res://Scenes/SceneSwitch/scene_switch.tscn" id="18_1ndid"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_erwvk"]
 texture = ExtResource("1_id2gy")
@@ -59,9 +59,6 @@ position = Vector2(960, 540)
 zoom = Vector2(0.6, 0.6)
 script = ExtResource("4_3odps")
 target = NodePath("../Player")
-
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=326491148]
-script = ExtResource("5_5pp6r")
 
 [node name="SFX" type="Node2D" parent="." unique_id=154523738]
 script = ExtResource("6_hrmkt")
@@ -168,6 +165,8 @@ script = ExtResource("16_g0b6v")
 
 [node name="DialogLayer" parent="." unique_id=850405962 instance=ExtResource("17_n1rox")]
 visible = false
+
+[node name="SceneSwitch" parent="." unique_id=800875415 instance=ExtResource("18_1ndid")]
 
 [node name="StoryAreas" type="Node" parent="." unique_id=1427691314]
 
