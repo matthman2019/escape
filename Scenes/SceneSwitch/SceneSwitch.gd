@@ -13,7 +13,7 @@ const RIGHTVECTOR := Vector2.ZERO
 func slideRight():
 	container.position.x = LEFTPOS
 	visible = true
-	var tween := get_tree().create_tween()
+	var tween := create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.tween_property(container, "position", RIGHTVECTOR, 1)
@@ -22,7 +22,7 @@ func slideRight():
 ## This reveals the main scene.
 func slideLeft():
 	container.position.x = RIGHTPOS
-	var tween := get_tree().create_tween()
+	var tween := create_tween()
 	tween.set_ease(Tween.EASE_IN)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.tween_property(container, "position", LEFTVECTOR, 1)
@@ -36,10 +36,17 @@ func setText(text: String):
 
 func _ready():
 	label.text = "Have a blast!\n:D"
-	self.visible = false
+	visible = false
 	container.anchor_right = 1
-	container.position.x = LEFTPOS
+	
 	Globals.sceneSwitch = self
+	if Save.loadingFromRoomChange:
+		visible = true
+		container.position.x = RIGHTPOS
+		await get_tree().create_timer(.5).timeout
+		slideLeft()
+	else:
+		container.position.x = LEFTPOS
 	
 	if self == get_tree().current_scene:
 		await slideRight()

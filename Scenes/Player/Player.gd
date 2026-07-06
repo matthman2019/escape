@@ -126,30 +126,11 @@ func _processWalk(input_x: float):
 		walking = false
 		walkDirection = 0
 
-func updateSave():
-	Save.obtainedBoost = obtainedBoost
-	Save.obtainedHiJump = obtainedHiJump
-	Save.playerPosition = position
-func loadSave():
-	obtainedBoost = Save.obtainedBoost
-	obtainedHiJump = Save.obtainedHiJump
-	if Save.loadingFromRoomChange:
-		print("Player: Going to Entry Point")
-		for entryPoint: EntryPoint in get_parent().find_children("*", "EntryPoint", true):
-			if entryPoint.roomComingFrom == Save.currentRoom:
-				position = entryPoint.position
-				print("Found entry point and moved to it!")
-				break
-	else:
-		position = Save.playerPosition
-
 @onready var boostProgressBar = $"../UI/Control/BoostReloadBar"
 var boosting: bool = false
 var boostAnimFreeze = false
 var boostRecharge: float = 2.0
 var hiJumpRecharge: float = 2.0
-var obtainedBoost: bool = false # when saving is made, this will need to be changed
-var obtainedHiJump: bool = false # same
 ## how long one has to hold for boost to become hi jump
 var highJumpTime: float = .5
 var boostHeld: float = 0
@@ -194,9 +175,12 @@ func _applyBoost():
 		boosting = false
 		return
 func _startBoostReload(time: float):
+	var tree = get_tree()
 	boosting = true
 	boostProgressBar.showReload(time)
-	await get_tree().create_timer(time).timeout
+	await tree.create_timer(time).timeout
+	while not onGround:
+		await tree.process_frame
 	boosting = false
 func _startBoostAnimFreeze():
 	if boostAnimFreeze:
@@ -217,6 +201,46 @@ func _startHiJumpAura():
 func _playBoostSoundEffect():
 	SFX.playSoundEffect(boostSounds.pick_random())
 
+func updateSave():
+	Save.obtainedBoost = obtainedBoost
+	Save.obtainedHiJump = obtainedHiJump
+	Save.obtainedFireSuit = obtainedFireSuit
+	Save.obtainedSpinSlash = obtainedSpinSlash
+	Save.obtainedZip = obtainedZip
+	Save.obtainedCrash = obtainedCrash
+	Save.obtainedSmash = obtainedSmash
+	Save.obtainedMagRail = obtainedMagRail
+	Save.obtainedBoard = obtainedBoard
+	Save.playerPosition = position
+func loadSave():
+	obtainedBoost = Save.obtainedBoost
+	obtainedHiJump = Save.obtainedHiJump
+	obtainedFireSuit = Save.obtainedFireSuit
+	obtainedSpinSlash = Save.obtainedSpinSlash
+	obtainedZip = Save.obtainedZip
+	obtainedCrash = Save.obtainedCrash
+	obtainedSmash = Save.obtainedSmash
+	obtainedMagRail = Save.obtainedMagRail
+	obtainedBoard = Save.obtainedBoard
+	if Save.loadingFromRoomChange:
+		print("Player: Going to Entry Point")
+		for entryPoint: EntryPoint in get_parent().find_children("*", "EntryPoint", true):
+			if entryPoint.roomComingFrom == Save.currentRoom:
+				position = entryPoint.position
+				print("Found entry point and moved to it!")
+				break
+	else:
+		position = Save.playerPosition
+
+var obtainedBoost: bool = false
+var obtainedHiJump: bool = false
+var obtainedFireSuit: bool = false
+var obtainedSpinSlash: bool = false
+var obtainedZip: bool = false
+var obtainedCrash: bool = false
+var obtainedSmash: bool = false
+var obtainedMagRail: bool = false
+var obtainedBoard: bool = false
 
 @onready var collectibleAquisition := $"../CollectibleAquisition"
 func _getCollectible(collectibleName: Globals.Collectibles):
@@ -226,6 +250,8 @@ func _getCollectible(collectibleName: Globals.Collectibles):
 			obtainedBoost = true
 		c.HIJUMP:
 			obtainedHiJump = true
+		c.FIRESUIT:
+			obtainedFireSuit = true
 		_:
 			pass
 	collectibleAquisition.activate(Globals.CollectibleNameOnAquisition[collectibleName])
@@ -404,7 +430,10 @@ func _draw() -> void:
 		elif (parentBone.name == "LForearm" or parentBone.name == "RForearm") and fists:
 			draw_circle(startingPos, 9, Color.BLACK, true, -1.0, true)
 		elif watchEnabled and (parentBone.name == "LForearm"): # watch
-			draw_circle(startingPos - Vector2(-5, 20).rotated(startingRotation + parentBone.rotation), 8, Color.BLUE)
+			var watchColor = Color.BLUE
+			if obtainedFireSuit:
+				watchColor = Color.DARK_RED
+			draw_circle(startingPos - Vector2(-5, 20).rotated(startingRotation + parentBone.rotation), 8, watchColor)
 	var hip = $Skeleton2D/Hip
 	draw_lines_to_children.call(hip, hip.position, 0, draw_lines_to_children)
 	

@@ -2,8 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://kvgbw1lfj03o" path="res://Assets/Images/stars.png" id="1_0qgbs"]
 [ext_resource type="Script" uid="uid://d1en64po528ou" path="res://Scenes/MainMenu/Title.gd" id="2_0qgbs"]
+[ext_resource type="Script" uid="uid://c48vn4j71u6vl" path="res://Scenes/MainMenu/parallax.gd" id="2_adu2g"]
 [ext_resource type="FontFile" uid="uid://0eah86yhax42" path="res://Assets/Font/Helicopta-YwXj.ttf" id="2_qgdf6"]
 [ext_resource type="Script" uid="uid://i2kp5dg4w82b" path="res://Scenes/MainMenu/play.gd" id="4_0qgbs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v68he"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Main Menu" type="Control" unique_id=893023603]
 layout_mode = 3
@@ -20,7 +24,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_0qgbs")
+script = ExtResource("2_adu2g")
 
 [node name="Title" type="Control" parent="." unique_id=70405003]
 layout_mode = 1
@@ -113,5 +119,16 @@ text = "PLAY
 "
 script = ExtResource("4_0qgbs")
 metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Panel" parent="." unique_id=1427660606]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v68he")
 
 [connection signal="pressed" from="Play" to="Play" method="_on_pressed"]

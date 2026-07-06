@@ -11,7 +11,7 @@ func onTrigger():
 	await d.dialog(miniMan, "Hello")
 	await d.dialogNoWaitForKey(akzi, 'My name is Akzi! I\'m an AI created specifically for the purpose of being a "dungeon master" or "Navi" of sorts for this station! It\'s nice to meet you! See you later! Bye Bye! Have a nice day! Sayounara! Adios! Ciao! Cya!')
 	await Globals.akzi.flickerOut()
-	Music.change_song_with_fade("The Zone")
+	Music.change_song_with_fade("Unfamiliar Zone")
 	await get_tree().create_timer(3.0).timeout
 	await d.dialog(miniMan, "...")
 	await d.dialog(miniMan, "Okay.")

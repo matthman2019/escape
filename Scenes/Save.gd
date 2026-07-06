@@ -22,6 +22,14 @@ var playerPosition: Vector2 = Vector2(2939, 858)
 # player powerup obtains
 var obtainedBoost: bool = false
 var obtainedHiJump: bool = false
+var obtainedFireSuit: bool = false
+var obtainedSpinSlash: bool = false
+var obtainedZip: bool = false
+var obtainedCrash: bool = false
+var obtainedSmash: bool = false
+var obtainedMagRail: bool = false
+var obtainedBoard: bool = false
+var metGenius: bool = false
 
 var autosaveTime: int = 45
 @export var playtime: float = 1.0

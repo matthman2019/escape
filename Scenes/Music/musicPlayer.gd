@@ -5,9 +5,9 @@ var audio_dict = {}
 var audio_folder_string = "res://Assets/Audio"
 @onready var audio_folder = DirAccess.open(audio_folder_string)
 
-@onready var fade_duration:float = 2.0
+@onready var fade_duration:float = 1.0
 
-var current_song_type_playing = null
+var current_song_type_playing = "Main Menu"
 
 @export var defaultMusicCategory : String = "Main Menu"
 @export var autoPlay : bool = true
@@ -34,6 +34,12 @@ func fadeOut():
 	fade_out_tween.play()
 	await fade_out_tween.finished
 	self.stop()
+
+func fadeIn():
+	var tween := create_tween()
+	tween.tween_property(self, "volume_db", 0, fade_duration)
+	tween.play()
+	await tween.finished
 	
 func change_song_with_fade(song_type : String = defaultMusicCategory):
 	if song_type == current_song_type_playing:
@@ -51,10 +57,7 @@ func change_song_with_fade(song_type : String = defaultMusicCategory):
 	current_song_type_playing = song_type
 	self.play()
 	
-	# fade back in
-	var fade_in_tween = create_tween()
-	fade_in_tween.tween_property(self, "volume_db", 0, fade_duration)
-	fade_in_tween.play()
+	fadeIn()
 
 func change_song_to_with_fade(song):
 	if not song:
@@ -69,15 +72,12 @@ func change_song_to_with_fade(song):
 	current_song_type_playing = "custom"
 	self.play()
 	
-	# fade back in
-	var fade_in_tween = create_tween()
-	fade_in_tween.tween_property(self, "volume_db", 0, fade_duration)
-	fade_in_tween.play()
+	fadeIn()
 	
 func change_song_instant():
 	
 	# first figure out song type
-	var song_type = defaultMusicCategory
+	var song_type = current_song_type_playing
 	var songs_of_type:Array = audio_dict[song_type]
 	# gets a new random song
 	var song_path = songs_of_type.pick_random()

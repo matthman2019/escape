@@ -22,6 +22,9 @@ func roomChange(targetRoom: Globals.Rooms):
 	roomGoingTo = targetRoom
 	Save.loadingFromRoomChange = true
 	Save.currentRoom = targetRoom
+	await Globals.sceneSwitch.slideRight()
 	await get_tree().physics_frame
 	get_tree().change_scene_to_file(Globals.roomPaths[targetRoom])
 	Save.save()
+	# await Globals.sceneSwitch.slideLeft()
+	# slideLeft is done automatically on room change

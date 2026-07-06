@@ -40,3 +40,17 @@ func hideIfObtained():
 		hideSelf.call()
 	elif Save.obtainedHiJump and collectibleType == c.HIJUMP:
 		hideSelf.call()
+	elif Save.obtainedFireSuit and collectibleType == c.FIRESUIT:
+		hideSelf.call()
+	elif Save.obtainedBoard and collectibleType == c.BOOST:
+		hideSelf.call()
+	elif Save.obtainedCrash and collectibleType == c.CRASH:
+		hideSelf.call()
+	elif Save.obtainedMagRail and collectibleType == c.MAGRAIL:
+		hideSelf.call()
+	elif Save.obtainedSmash and collectibleType == c.SMASH:
+		hideSelf.call()
+	elif Save.obtainedSpinSlash and collectibleType == c.SPINSLASH:
+		hideSelf.call()
+	elif Save.obtainedZip and collectibleType == c.ZIP:
+		hideSelf.call()

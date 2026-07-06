@@ -38,10 +38,10 @@ var CollectibleNameOnAquisition : Array[String] = [
 	"Grappler - This item should be unobtainable. Please contact the developers!",
 	"Board - Tell the developers to add this!",
 	"Hi Jump - hold Z for even longer to jump high",
-	"Fire Suit - Tell the developers to add this!",
+	"Fire Suit - Makes you immune to fire",
 	"Spin Slash - Tell the developers to add this!",
 	"Slide - Tell the developers to add this!",
-	"Zip - Tell the developers to add this!",
+	"Zip - You shouldn't be able to obtain this one yet - contact the devs!",
 	"Gun - This item should be unobtainable. Please contact the developers!",
 	"Crash - Tell the developers to add this!",
 	"Smash - Tell the developers to add this!",
@@ -86,11 +86,19 @@ var roomPaths: Array[String] = [
 	"res://Scenes/Rooms/The Main/The Main.tscn",
 	
 ]
-var roomMusicCategory: Array[String] = [
+var _roomMusicCategory: Array[String] = [
 	"The Zone",
 	"The Zone",
-	"The Zone",
+	"The Main",
 ]
+func getRoomMusicCategory(room: Rooms) -> String:
+	if not Save.metGenius:
+		if room == Rooms.TheZone:
+			return "Unfamiliar Zone"
+		else:
+			return "Unfamiliar Main"
+	else:
+		return _roomMusicCategory[room]
 
 # now for actual variables
 # shortcuts
