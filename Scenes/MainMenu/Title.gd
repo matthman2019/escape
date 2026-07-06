@@ -8,7 +8,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Music.change_song_with_fade("Main Menu")
+	# Music.change_song_with_fade("Main Menu")
 	miniText.visible = false
 	manText.visible = false
 	preludeText.visible = false

@@ -9,7 +9,7 @@ var audio_folder_string = "res://Assets/Audio"
 
 var current_song_type_playing = null
 
-@export var defaultMusicCategory : String = "The Zone"
+@export var defaultMusicCategory : String = "Main Menu"
 @export var autoPlay : bool = true
 
 func _ready() -> void:

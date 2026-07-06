@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kyvqriqug04t"]
 
-[ext_resource type="StyleBox" uid="uid://car8r5unomh8l" path="res://Assets/text_stylebox.tres" id="1_v763k"]
+[ext_resource type="Texture2D" uid="uid://kvgbw1lfj03o" path="res://Assets/Images/stars.png" id="1_0qgbs"]
 [ext_resource type="Script" uid="uid://d1en64po528ou" path="res://Scenes/MainMenu/Title.gd" id="2_0qgbs"]
 [ext_resource type="FontFile" uid="uid://0eah86yhax42" path="res://Assets/Font/Helicopta-YwXj.ttf" id="2_qgdf6"]
 [ext_resource type="Script" uid="uid://i2kp5dg4w82b" path="res://Scenes/MainMenu/play.gd" id="4_0qgbs"]
@@ -13,14 +13,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="." unique_id=1269257923]
+[node name="Panel" type="TextureRect" parent="." unique_id=1888958609]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("1_v763k")
+texture = ExtResource("1_0qgbs")
 
 [node name="Title" type="Control" parent="." unique_id=70405003]
 layout_mode = 1

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1dpyvw3orwtk"
+path="res://.godot/imported/ParagonX9 - Chaoz Devotion.mp3-ff1c8bbc34781eabe25948c63da25111.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Blue/ParagonX9 - Chaoz Devotion.mp3"
+dest_files=["res://.godot/imported/ParagonX9 - Chaoz Devotion.mp3-ff1c8bbc34781eabe25948c63da25111.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

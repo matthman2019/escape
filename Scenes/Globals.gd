@@ -86,7 +86,11 @@ var roomPaths: Array[String] = [
 	"res://Scenes/Rooms/The Main/The Main.tscn",
 	
 ]
-
+var roomMusicCategory: Array[String] = [
+	"The Zone",
+	"The Zone",
+	"The Zone",
+]
 
 # now for actual variables
 # shortcuts
