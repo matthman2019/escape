@@ -15,6 +15,14 @@ var canMove: bool = true
 
 var auraColor: Color = Color.BLACK # black means no aura
 
+# Health stuff
+signal healthChanged(health: int)
+@export var maxHealth: int = 100
+@export var health: int = 100:
+	set(value):
+		health = clampi(value, 0, maxHealth)
+		healthChanged.emit(health)
+
 func _ready():
 	$AnimationPlayer.play("idle")
 

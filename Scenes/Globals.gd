@@ -110,6 +110,8 @@ var akzi: Akzi
 var dialog: DialogLayer
 ## a shortcut to the scene switch animation
 var sceneSwitch: SceneSwitch
+## a shortcut to SFX
+var sfx: SFX
 
 ## Makes all minifigures unable (or able) to move.
 func setAllMinifigureMovement(canMove: bool = true):

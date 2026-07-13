@@ -135,31 +135,34 @@ collectibleType = 4
 position = Vector2(2939, 858)
 
 [node name="LShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="1" unique_id=1068731601]
-scale = Vector2(0.99984336, 0.99984336)
+scale = Vector2(0.9998439, 0.9998439)
 
 [node name="LArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/LShoulder" index="0" unique_id=31474933]
-scale = Vector2(0.9998734, 0.9998734)
+scale = Vector2(0.9998685, 0.9998685)
 
 [node name="RShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="2" unique_id=1668157178]
-scale = Vector2(1.0000703, 1.0000703)
+scale = Vector2(0.99991024, 0.99991024)
 
 [node name="RArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/RShoulder" index="0" unique_id=702959334]
-scale = Vector2(0.9999007, 0.9999007)
+scale = Vector2(0.9998534, 0.9998534)
 
 [node name="LHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="1" unique_id=1380781554]
-scale = Vector2(1.0000396, 1.0000396)
+scale = Vector2(0.9999049, 0.9999049)
 
 [node name="LLeg" parent="Player/Skeleton2D/Hip/LHip" index="0" unique_id=1228076491]
-scale = Vector2(0.9999927, 0.9999927)
+scale = Vector2(0.99990773, 0.99990773)
 
 [node name="LShin" parent="Player/Skeleton2D/Hip/LHip/LLeg" index="0" unique_id=559136609]
-scale = Vector2(0.99985975, 0.99985975)
+scale = Vector2(0.99984485, 0.99984485)
+
+[node name="LFoot" parent="Player/Skeleton2D/Hip/LHip/LLeg/LShin" index="0" unique_id=1786180438]
+scale = Vector2(0.99982417, 0.99982417)
 
 [node name="RHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="2" unique_id=1132701493]
-scale = Vector2(1.0000374, 1.0000374)
+scale = Vector2(0.9999093, 0.9999093)
 
 [node name="RLeg" parent="Player/Skeleton2D/Hip/RHip" index="0" unique_id=1294378950]
-scale = Vector2(0.99987906, 0.99987906)
+scale = Vector2(0.99984944, 0.99984944)
 
 [node name="RShin" parent="Player/Skeleton2D/Hip/RHip/RLeg" index="0" unique_id=800142636]
 scale = Vector2(0.99994683, 0.99994683)

@@ -1,3 +1,4 @@
+class_name SFX
 extends Node2D
 
 @onready var childSFX = $SFX
@@ -7,3 +8,6 @@ func playSoundEffect(effect: AudioStream):
 	newSFX.stream = effect
 	newSFX.play()
 	newSFX.finished.connect(newSFX.queue_free)
+
+func _ready():
+	Globals.sfx = self

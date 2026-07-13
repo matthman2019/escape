@@ -26,6 +26,8 @@ var wallHolding: bool = false
 var wallJumpFreeze: bool = false
 
 var watchEnabled: bool = true
+var combatMode: bool = false
+
 # var auraColor: Color = Color.BLACK # black means no aura
 
 
@@ -36,6 +38,7 @@ func _ready() -> void:
 	loadSave()
 	Save.updateSaveVariables.connect(updateSave)
 	Globals.player = self
+	_unequipSword()
 
 ## applies acceleration to velocity.
 func _apply_vectors(_delta: float):
@@ -136,10 +139,14 @@ var highJumpTime: float = .5
 var boostHeld: float = 0
 var boostChargeLevel: int = 0
 func _tallyBoostHoldTime(delta: float):
+	# deactivate any attack charge
+	attackHeld = 0
 	if boosting:
 		return
 	if not Input.is_action_pressed("boost"):
-		if boostHeld > 0: _applyBoost()
+		if boostHeld <= 0:
+			return
+		_applyBoost()
 		boostHeld = 0
 	else:
 		boostHeld += delta
@@ -152,6 +159,38 @@ func _tallyBoostHoldTime(delta: float):
 		else:
 			auraColor = Color.BLACK
 			boostChargeLevel = 0
+var attackHeld: float = 0
+func _tallyAttackHoldTime(delta: float):
+	# deactivate any boost charge
+	boostChargeLevel = 0
+	boostHeld = 0
+	if attacking:
+		return
+	if not Input.is_action_pressed("boost"):
+		if attackHeld <= 0:
+			return
+		_activateAttack()
+		attackHeld = 0
+	else:
+		attackHeld += delta
+		# no auras for attacks yet
+		auraColor = Color.BLACK
+	if Input.is_action_just_pressed("boost"):
+		_activateWeakAttack()
+
+var attacking: bool = false
+@onready var weakSlashSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/musicholder-sword-sound-260274.mp3")
+@onready var strongSlashSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/freesound_community-sword-slide-44167.mp3")
+## Activate attack
+func _activateWeakAttack():
+	Globals.sfx.playSoundEffect(weakSlashSound)
+	animationTree.set("parameters/AttackTransition/transition_request", "quick slash 1")
+	animationTree.set("parameters/AttackOneShot/request", true)
+func _activateAttack():
+	if attackHeld > 0.5:
+		Globals.sfx.playSoundEffect(strongSlashSound)
+		animationTree.set("parameters/AttackTransition/transition_request", "slash 1")
+		animationTree.set("parameters/AttackOneShot/request", true)
 
 ## Apply Boost (or Hi Jump)
 func _applyBoost():
@@ -264,13 +303,28 @@ func _handleDisabledMovement():
 	walkDirection = 0
 	boostChargeLevel = 0
 
+@onready var sword: Sprite2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword
+@onready var LForearm: Bone2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm
+@onready var torso: Bone2D = $Skeleton2D/Hip/Torso
+
+func _equipSword():
+	sword.reparent(LForearm)
+	sword.rotation_degrees = -60
+	sword.z_index = 1
+	sword.position = Vector2.ZERO
+func _unequipSword():
+	sword.reparent(torso)
+	sword.rotation_degrees = 30
+	sword.z_index = -1
+	sword.position = Vector2(24.873, -57.693)
+
 ## Process inputs into walking or jumping.
 func _processInputs(delta: float):
 	# watch switch
 	if Input.is_action_just_pressed("watch switch"):
 		watchEnabled = not watchEnabled
 	
-	## HEY! DON'T PUT NON-WALKING INPUTS UNDER THIS!!!
+	## HEY! DON'T PUT NON-MOVING INPUTS UNDER THIS!!!
 	if not canMove: # if we can't walk, return, but still clamp our velocity.
 		_handleDisabledMovement()
 		return
@@ -285,9 +339,19 @@ func _processInputs(delta: float):
 	if input_dir.y < 0:
 		jump()
 	
-	# boost
-	_tallyBoostHoldTime(delta)
+	# boost (or sword attacks)
+	if combatMode:
+		_tallyAttackHoldTime(delta)
+	else:
+		_tallyBoostHoldTime(delta)
 	
+	# sword
+	if Input.is_action_just_pressed("combat switch"):
+		combatMode = not combatMode
+		if combatMode:
+			_equipSword()
+		else:
+			_unequipSword()
 
 func _faceRight():
 	scale = Vector2(1, 1)
@@ -296,7 +360,8 @@ func _faceLeft():
 	scale = Vector2(1, -1)
 	rotation_degrees = 180
 
-@onready var animationPlayer = $AnimationPlayer
+@onready var animationPlayer := $AnimationPlayer
+@onready var animationTree := $AnimationTree
 func _processAnimations():
 	# maybe use an animation tree eventually
 	var speed = 1
@@ -319,11 +384,6 @@ func _processAnimations():
 				_faceLeft()
 			else:
 				_faceRight()
-			'''if lastWalkDirection == 1:
-				_faceLeft()
-				rotation_degrees = 180
-			else:
-				_faceRight()'''
 				
 		elif runJumping:
 			anim = "running jump"
@@ -346,8 +406,10 @@ func _processAnimations():
 			anim = "idle"
 	else:
 		anim = "idle"
-	animationPlayer.play(anim)
-	animationPlayer.speed_scale = speed
+	#animationPlayer.play(anim)
+	#animationPlayer.speed_scale = speed
+	animationTree.set("parameters/MovementTransition/transition_request", anim)
+	animationTree.set("parameters/MovementSpeedScale/scale", speed)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
