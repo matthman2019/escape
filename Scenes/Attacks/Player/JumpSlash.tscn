@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bppcmg6qqaudl"]
+
+[ext_resource type="Script" uid="uid://dfkfts2hop4qr" path="res://Scenes/Player/Hitbox.gd" id="1_mlyrv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v68he"]
+radius = 162.78821
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i2hbc"]
+radius = 123.065025
+
+[node name="Jump Slash Hitbox" type="Area2D" unique_id=690373280]
+script = ExtResource("1_mlyrv")
+metadata/_custom_type_script = "uid://dfkfts2hop4qr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1215370370]
+position = Vector2(-8, -69)
+shape = SubResource("CircleShape2D_v68he")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=960051960]
+position = Vector2(82, -22)
+shape = SubResource("CircleShape2D_i2hbc")

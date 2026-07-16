@@ -23,6 +23,7 @@ var running: bool = true
 var runJumping: bool = false
 var runJumpSpeedThreshold: int = 200
 var wallHolding: bool = false
+var canWallHold: bool = true
 var wallJumpFreeze: bool = false
 
 var watchEnabled: bool = true
@@ -39,6 +40,11 @@ func _ready() -> void:
 	Save.updateSaveVariables.connect(updateSave)
 	Globals.player = self
 	_unequipSword()
+	
+	# god mode for when we're main scene
+	if get_tree().current_scene == self:
+		gravityPower = 0
+		position = Vector2(1920/2, 1080/2)
 
 ## applies acceleration to velocity.
 func _apply_vectors(_delta: float):
@@ -166,31 +172,110 @@ func _tallyAttackHoldTime(delta: float):
 	boostHeld = 0
 	if attacking:
 		return
-	if not Input.is_action_pressed("boost"):
-		if attackHeld <= 0:
-			return
-		_activateAttack()
-		attackHeld = 0
-	else:
-		attackHeld += delta
-		# no auras for attacks yet
-		auraColor = Color.BLACK
 	if Input.is_action_just_pressed("boost"):
-		_activateWeakAttack()
+		_fireAttack()
+func _fireAttack():
+	attacking = true
+	if onGround:
+		await _activateComboSlash()
+	else:
+		await _activateJumpSlashAttack()
+	attacking = false
 
 var attacking: bool = false
 @onready var weakSlashSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/musicholder-sword-sound-260274.mp3")
 @onready var strongSlashSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/freesound_community-sword-slide-44167.mp3")
+@onready var swordLungeSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/roblox-sword-lunge-made-with-Voicemod.mp3")
+@onready var slashAttackHitbox: PackedScene = preload("res://Scenes/Attacks/Player/Slash1.tscn")
+@onready var jumpSlashAttackHitbox: PackedScene = preload("res://Scenes/Attacks/Player/JumpSlash.tscn")
 ## Activate attack
 func _activateWeakAttack():
 	Globals.sfx.playSoundEffect(weakSlashSound)
-	animationTree.set("parameters/AttackTransition/transition_request", "quick slash 1")
-	animationTree.set("parameters/AttackOneShot/request", true)
-func _activateAttack():
-	if attackHeld > 0.5:
+	animationTree.set("parameters/WalkingAttackTransition/transition_request", "quick slash 1")
+	animationTree.set("parameters/WalkingAttackOneShot/request", true)
+	var newSlash : Hitbox = slashAttackHitbox.instantiate()
+	newSlash.setup(5, .25, true)
+	add_child(newSlash)
+	await newSlash.attackDone
+'''func _activateStrongSlash():
+	Globals.sfx.playSoundEffect(strongSlashSound)
+	animationTree.set("parameters/WalkingAttackTransition/transition_request", "slash 1")
+	animationTree.set("parameters/WalkingAttackOneShot/request", true)
+	var newSlash : Hitbox = slashAttackHitbox.instantiate()
+	newSlash.setup(10, .5, true)
+	add_child(newSlash)
+	await newSlash.attackDone'''
+var currentSlashComboLevel: int = 0
+func _activateComboSlash():
+	# print(animationTree.get("parameters/SlashStateMachine/playback").get_current_node())
+	if currentSlashComboLevel == 0:
+		animationTree.get("parameters/SlashStateMachine/playback")
+		animationTree.set("parameters/WalkingAttackTransition/transition_request", "slash 1")
+		animationTree.set("parameters/WalkingAttackOneShot/request", true)
+		animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash1", false)
+		animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash2", false)
+		animationTree.set("parameters/SlashStateMachine/conditions/startSlash2", false)
+		animationTree.set("parameters/SlashStateMachine/conditions/startSlash3", false)
+		var newSlash : Hitbox = slashAttackHitbox.instantiate()
+		newSlash.setup(10, .5, true)
+		add_child(newSlash)
+		currentSlashComboLevel = 1
+		Globals.sfx.playSoundEffect(weakSlashSound)
+		#await newSlash.attackDone
+	elif currentSlashComboLevel == 1:
+		#animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash1", false)
+		animationTree.set("parameters/SlashStateMachine/conditions/startSlash2", true)
+		currentSlashComboLevel = 2
 		Globals.sfx.playSoundEffect(strongSlashSound)
-		animationTree.set("parameters/AttackTransition/transition_request", "slash 1")
-		animationTree.set("parameters/AttackOneShot/request", true)
+	elif currentSlashComboLevel == 2:
+		#animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash2", false)
+		animationTree.set("parameters/SlashStateMachine/conditions/startSlash3", true)
+		currentSlashComboLevel = 3
+		Globals.sfx.playSoundEffect(swordLungeSound)
+
+# the following 3 functions are called by their respective animations
+# to return the animationtree to normal
+func _slash1Finished():
+	print(currentSlashComboLevel)
+	if currentSlashComboLevel > 1:
+		return
+	animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash1", true)
+	currentSlashComboLevel = 0
+func _slash2Finished():
+	if currentSlashComboLevel > 2:
+		return
+	animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash2", true)
+	currentSlashComboLevel = 0
+func _slash3Finished():
+	currentSlashComboLevel = 0
+
+## Activates the Jump Slash attack (or spin slash, if it's been unlocked)
+func _activateJumpSlashAttack():
+	animationTree.set("parameters/JumpSlashStateMachine/conditions/landJumpSlash", false)
+	animationTree.set("parameters/FullAttackTransition/transition_request", "Jump Slash")
+	animationTree.set("parameters/FullAttackOneShot/request", true)
+	animationTree.set("parameters/WalkingAttackOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+	currentSlashComboLevel = 0
+	# by the way, the logic for spin slash is inside the animation tree,
+	# inside of the transitions of JumpSlashStateMachine. Check the expressions.
+	gravityPower *= 1.25
+	canWallHold = false
+	while not onGround:
+		await get_tree().process_frame
+	gravityPower /= 1.25
+	canWallHold = true
+	# then land and hit!
+	animationTree.set("parameters/JumpSlashStateMachine/conditions/landJumpSlash", true)
+	Globals.sfx.playSoundEffect(swordLungeSound)
+	var newSlash : Hitbox = jumpSlashAttackHitbox.instantiate()
+	newSlash.setup(20, .5, true)
+	add_child(newSlash)
+	canMove = false
+	await newSlash.attackDone
+	canMove = true
+	
+
+
 
 ## Apply Boost (or Hi Jump)
 func _applyBoost():
@@ -291,6 +376,18 @@ func _getCollectible(collectibleName: Globals.Collectibles):
 			obtainedHiJump = true
 		c.FIRESUIT:
 			obtainedFireSuit = true
+		c.SPINSLASH:
+			obtainedSpinSlash = true
+		c.ZIP:
+			obtainedZip = true
+		c.CRASH:
+			obtainedCrash = true
+		c.SMASH:
+			obtainedSmash = true
+		c.MAGRAIL:
+			obtainedMagRail = true
+		c.BOARD:
+			obtainedBoard = true
 		_:
 			pass
 	collectibleAquisition.activate(Globals.CollectibleNameOnAquisition[collectibleName])
@@ -456,7 +553,7 @@ func _physics_process(delta: float) -> void:
 		if layer == 1:
 			if _isValueInRange(normalAngle, HALFPI, floor_max_angle):
 				_backOnGround() # go back on ground
-			elif is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI):
+			elif canWallHold and (is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI)):
 				wallHolding = true
 
 # @onready var skeleton = $Skeleton2D

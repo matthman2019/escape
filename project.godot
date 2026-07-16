@@ -92,6 +92,8 @@ OpenSave={
 2d_physics/layer_3="enemies"
 2d_physics/layer_4="collectibles"
 2d_physics/layer_5="story areas"
+2d_physics/layer_6="player hurtbox"
+2d_physics/layer_7="enemy hurtbox"
 
 [physics]
 

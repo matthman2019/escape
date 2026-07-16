@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cungvn6ucdwra"]
+
+[ext_resource type="Script" uid="uid://dfkfts2hop4qr" path="res://Scenes/Player/Hitbox.gd" id="1_tq0nh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gwhah"]
+radius = 94.04786
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7r31p"]
+radius = 112.0714
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jy5d1"]
+radius = 71.00704
+
+[node name="Slash1" type="Area2D" unique_id=2068827980]
+script = ExtResource("1_tq0nh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1578084075]
+position = Vector2(84, -25)
+shape = SubResource("CircleShape2D_gwhah")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1235722247]
+position = Vector2(44, -75)
+shape = SubResource("CircleShape2D_7r31p")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=308157470]
+position = Vector2(96, 45)
+shape = SubResource("CircleShape2D_jy5d1")
