@@ -446,7 +446,7 @@ func _processInputs(delta: float):
 	
 	var input_dir := Input.get_vector("left", "right", "up", "down") * walkSpeed
 	_processWalk(input_dir.x)
-	running = Input.is_action_pressed("run")
+	running = true# Input.is_action_pressed("run")
 	if running:
 		_clampVelocity(maxRunSpeed)
 	else:
@@ -564,7 +564,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	_setStartingPhysicsVariables(delta)
-	
+
 	for i in get_slide_collision_count():
 		var collision : KinematicCollision2D = get_slide_collision(i)
 		# var collider = collision.get_collider()
@@ -576,9 +576,22 @@ func _physics_process(delta: float) -> void:
 		if layer == 1:
 			if _isValueInRange(normalAngle, HALFPI, floor_max_angle):
 				_backOnGround() # go back on ground
-			elif canWallHold and (is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI)):
+			if not canWallHold:
+				continue
+			if is_equal_approx(normalAngle, 0.0):
 				wallHolding = true
 				timeSinceWallHold = 0
+				walkDirection = -1
+			elif is_equal_approx(normalAngle, -PI):
+				wallHolding = true
+				timeSinceWallHold = 0
+				walkDirection = 1
+				
+	'''if is_on_floor():
+		_backOnGround()
+	if is_on_wall():
+		wallHolding = true
+		timeSinceWallHold = 0'''
 
 # @onready var skeleton = $Skeleton2D
 func _draw() -> void:
