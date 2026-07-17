@@ -5757,7 +5757,7 @@ tracks/0/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(11, 0), Vector2(11, 0)]
@@ -5769,7 +5769,7 @@ tracks/1/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -5781,7 +5781,7 @@ tracks/2/path = NodePath("Skeleton2D/Hip:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-6.1035156e-05, 20), Vector2(-6.1035156e-05, 20)]
@@ -5793,7 +5793,7 @@ tracks/3/path = NodePath("Skeleton2D/Hip:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -5805,7 +5805,7 @@ tracks/4/path = NodePath("Skeleton2D/Hip/Torso:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(6.1035156e-05, -39), Vector2(6.1035156e-05, -39)]
@@ -5817,7 +5817,7 @@ tracks/5/path = NodePath("Skeleton2D/Hip/Torso:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-3.019916e-07, 0.22624184]
@@ -5829,7 +5829,7 @@ tracks/6/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.00012207031, -19), Vector2(0.00012207031, -19)]
@@ -5841,7 +5841,7 @@ tracks/7/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.7484555e-07, 1.7484555e-07]
@@ -5853,7 +5853,7 @@ tracks/8/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, -34), Vector2(0, -34)]
@@ -5865,7 +5865,7 @@ tracks/9/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -5877,7 +5877,7 @@ tracks/10/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0)]
@@ -5889,7 +5889,7 @@ tracks/11/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [2.5596676, 3.5028758087526204]
@@ -5901,7 +5901,7 @@ tracks/12/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:positi
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-25.44016, -22.618076), Vector2(-25.440014, -22.617792)]
@@ -5913,7 +5913,7 @@ tracks/13/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:rotati
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.8031847, 2.0307605]
@@ -5925,7 +5925,7 @@ tracks/14/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-6.6693316, 24.403894), Vector2(-6.6693316, 24.403894)]
@@ -5937,7 +5937,7 @@ tracks/15/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -5949,7 +5949,7 @@ tracks/16/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0)]
@@ -5961,7 +5961,7 @@ tracks/17/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0471976, -1.0471976]
@@ -5973,7 +5973,7 @@ tracks/18/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:position")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-0.036741465, -0.048534393), Vector2(-0.036741465, -0.048534393)]
@@ -5985,7 +5985,7 @@ tracks/19/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:rotation")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.90578413, -0.015090764]
@@ -5997,7 +5997,7 @@ tracks/20/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:positi
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(15.677835, 30.193829), Vector2(15.677912, 30.193714)]
@@ -6009,7 +6009,7 @@ tracks/21/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:rotati
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.4660181, -0.16629685]
@@ -6021,7 +6021,7 @@ tracks/22/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(7.781165, 24.072977), Vector2(7.781165, 24.072977)]
@@ -6033,7 +6033,7 @@ tracks/23/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(0, 0.27),
+"times": PackedFloat32Array(0, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6063,7 +6063,7 @@ tracks/0/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(11, 0), Vector2(11, 0)]
@@ -6075,7 +6075,7 @@ tracks/1/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6087,7 +6087,7 @@ tracks/2/path = NodePath("Skeleton2D/Hip:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-6.1035156e-05, 20), Vector2(-6.1035156e-05, 20)]
@@ -6099,7 +6099,7 @@ tracks/3/path = NodePath("Skeleton2D/Hip:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6111,7 +6111,7 @@ tracks/4/path = NodePath("Skeleton2D/Hip/Torso:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(6.1035156e-05, -39), Vector2(6.1035156e-05, -39)]
@@ -6123,7 +6123,7 @@ tracks/5/path = NodePath("Skeleton2D/Hip/Torso:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.22624184, 0.02530919]
@@ -6135,7 +6135,7 @@ tracks/6/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.00012207031, -19), Vector2(0.00012207031, -19)]
@@ -6147,7 +6147,7 @@ tracks/7/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [1.7484555e-07, 1.7484555e-07]
@@ -6159,7 +6159,7 @@ tracks/8/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, -34), Vector2(0, -34)]
@@ -6171,7 +6171,7 @@ tracks/9/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6183,7 +6183,7 @@ tracks/10/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0)]
@@ -6195,7 +6195,7 @@ tracks/11/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [3.5028758087526204, -2.0737343]
@@ -6207,7 +6207,7 @@ tracks/12/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:positi
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-25.440014, -22.617792), Vector2(-25.440105, -22.617859)]
@@ -6219,7 +6219,7 @@ tracks/13/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:rotati
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [2.0307605, 2.0307631]
@@ -6231,7 +6231,7 @@ tracks/14/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-6.6693316, 24.403894), Vector2(-6.6693316, 24.403894)]
@@ -6243,7 +6243,7 @@ tracks/15/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6255,7 +6255,7 @@ tracks/16/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0)]
@@ -6267,7 +6267,7 @@ tracks/17/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-1.0471976, -4.586725]
@@ -6279,7 +6279,7 @@ tracks/18/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:position")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-0.036741465, -0.048534393), Vector2(-0.036704987, -0.048534393)]
@@ -6291,7 +6291,7 @@ tracks/19/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:rotation")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.015090764, 0.18025821]
@@ -6303,7 +6303,7 @@ tracks/20/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:positi
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(15.677912, 30.193714), Vector2(15.677883, 30.193665)]
@@ -6315,7 +6315,7 @@ tracks/21/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:rotati
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.16629685, -0.16629201]
@@ -6327,7 +6327,7 @@ tracks/22/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(7.781165, 24.072977), Vector2(7.781165, 24.072977)]
@@ -6339,7 +6339,7 @@ tracks/23/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -6351,7 +6351,7 @@ tracks/24/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, -200)]
@@ -6363,7 +6363,7 @@ tracks/25/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
@@ -6375,7 +6375,7 @@ tracks/26/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
@@ -6387,7 +6387,7 @@ tracks/27/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
@@ -6399,7 +6399,7 @@ tracks/28/path = NodePath("Skeleton2D/Hip/LHip:position")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
@@ -6411,7 +6411,7 @@ tracks/29/path = NodePath("Skeleton2D/Hip/LHip:rotation")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [-0.5403303]
@@ -6423,7 +6423,7 @@ tracks/30/path = NodePath("Skeleton2D/Hip/LHip/LLeg:position")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-9.998044, 34.970512)]
@@ -6435,7 +6435,7 @@ tracks/31/path = NodePath("Skeleton2D/Hip/LHip/LLeg:rotation")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0056215166]
@@ -6447,7 +6447,7 @@ tracks/32/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin:position")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-16.863478, 29.57866)]
@@ -6459,7 +6459,7 @@ tracks/33/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin:rotation")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.54057986]
@@ -6471,7 +6471,7 @@ tracks/34/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin/LFoot:position")
 tracks/34/interp = 1
 tracks/34/loop_wrap = true
 tracks/34/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(11, 0)]
@@ -6483,7 +6483,7 @@ tracks/35/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin/LFoot:rotation")
 tracks/35/interp = 1
 tracks/35/loop_wrap = true
 tracks/35/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
@@ -6495,7 +6495,7 @@ tracks/36/path = NodePath("Skeleton2D/Hip/RHip:position")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
@@ -6507,7 +6507,7 @@ tracks/37/path = NodePath("Skeleton2D/Hip/RHip:rotation")
 tracks/37/interp = 1
 tracks/37/loop_wrap = true
 tracks/37/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.29186925]
@@ -6519,7 +6519,7 @@ tracks/38/path = NodePath("Skeleton2D/Hip/RHip/RLeg:position")
 tracks/38/interp = 1
 tracks/38/loop_wrap = true
 tracks/38/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(9.99773, 34.99407)]
@@ -6531,7 +6531,7 @@ tracks/39/path = NodePath("Skeleton2D/Hip/RHip/RLeg:rotation")
 tracks/39/interp = 1
 tracks/39/loop_wrap = true
 tracks/39/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.00022146467]
@@ -6543,7 +6543,7 @@ tracks/40/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin:position")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-1.9916458, 32.97964)]
@@ -6555,7 +6555,7 @@ tracks/41/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin:rotation")
 tracks/41/interp = 1
 tracks/41/loop_wrap = true
 tracks/41/keys = {
-"times": PackedFloat32Array(0.5),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [-0.1441558]
@@ -6567,7 +6567,7 @@ tracks/42/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.68, -0.68), Vector2(-0.68, -0.68)]
@@ -6596,7 +6596,7 @@ tracks/0/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(11, 0), Vector2(11, 0), Vector2(11, 0)]
@@ -6608,7 +6608,7 @@ tracks/1/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin/RFoot:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6620,7 +6620,7 @@ tracks/2/path = NodePath("Skeleton2D/Hip:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-6.1035156e-05, 20), Vector2(-1.1920929e-07, -9.536743e-07), Vector2(-4.4464836, 38.951626)]
@@ -6632,7 +6632,7 @@ tracks/3/path = NodePath("Skeleton2D/Hip:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6644,7 +6644,7 @@ tracks/4/path = NodePath("Skeleton2D/Hip/Torso:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(6.1035156e-05, -39), Vector2(6.1035156e-05, -39), Vector2(6.1035156e-05, -39)]
@@ -6656,7 +6656,7 @@ tracks/5/path = NodePath("Skeleton2D/Hip/Torso:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.02530919, 0.02530919, 0.02530919]
@@ -6668,7 +6668,7 @@ tracks/6/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0.00012207031, -19), Vector2(0.00012207031, -19), Vector2(0.00012207031, -19)]
@@ -6680,7 +6680,7 @@ tracks/7/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [1.7484555e-07, 1.7484555e-07, 1.7484555e-07]
@@ -6692,7 +6692,7 @@ tracks/8/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, -34), Vector2(0, -34), Vector2(0, -34)]
@@ -6704,7 +6704,7 @@ tracks/9/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/Neck:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6716,7 +6716,7 @@ tracks/10/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:position")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
@@ -6728,7 +6728,7 @@ tracks/11/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder:rotation")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [-2.0737343, 0.0021181107, 3.968878719035105]
@@ -6740,7 +6740,7 @@ tracks/12/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:positi
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-25.440105, -22.617859), Vector2(-25.440071, -22.618004), Vector2(-25.44034, -22.61829)]
@@ -6752,7 +6752,7 @@ tracks/13/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:rotati
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [2.0307631, 2.1901438, 2.0307658]
@@ -6764,7 +6764,7 @@ tracks/14/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-6.6693316, 24.403894), Vector2(-6.6693316, 24.403894), Vector2(-6.6693316, 24.403894)]
@@ -6776,7 +6776,7 @@ tracks/15/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6788,7 +6788,7 @@ tracks/16/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
@@ -6800,7 +6800,7 @@ tracks/17/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [-4.586725, -4.586725, -7.330382858376184]
@@ -6812,7 +6812,7 @@ tracks/18/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:position")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-0.036704987, -0.048534393), Vector2(-0.036704987, -0.048534393), Vector2(-0.037384987, -0.04969406)]
@@ -6824,7 +6824,7 @@ tracks/19/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder:rotation")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.18025821, 3.1252286, 6.698573669154236]
@@ -6836,7 +6836,7 @@ tracks/20/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:positi
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(15.677883, 30.193665), Vector2(15.678095, 30.193851), Vector2(15.677586, 30.19329)]
@@ -6848,7 +6848,7 @@ tracks/21/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:rotati
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [-0.16629201, -0.680033, -0.16628915]
@@ -6860,7 +6860,7 @@ tracks/22/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(7.781165, 24.072977), Vector2(7.781165, 24.072977), Vector2(7.781165, 24.072977)]
@@ -6872,7 +6872,7 @@ tracks/23/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForea
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6884,7 +6884,7 @@ tracks/24/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, -200), Vector2(0, -200), Vector2(0, -200)]
@@ -6896,7 +6896,7 @@ tracks/25/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6908,7 +6908,7 @@ tracks/26/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
@@ -6920,7 +6920,7 @@ tracks/27/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -6932,7 +6932,7 @@ tracks/28/path = NodePath("Skeleton2D/Hip/LHip:position")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
@@ -6944,7 +6944,7 @@ tracks/29/path = NodePath("Skeleton2D/Hip/LHip:rotation")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [-0.5403303, -0.5403303, -1.3795565]
@@ -6956,7 +6956,7 @@ tracks/30/path = NodePath("Skeleton2D/Hip/LHip/LLeg:position")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-9.998044, 34.970512), Vector2(-9.998044, 34.970512), Vector2(-9.998241, 34.97031)]
@@ -6968,7 +6968,7 @@ tracks/31/path = NodePath("Skeleton2D/Hip/LHip/LLeg:rotation")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0056215166, 0.0056220167, 1.0285203]
@@ -6980,7 +6980,7 @@ tracks/32/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin:position")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-16.863478, 29.57866), Vector2(-16.86348, 29.578655), Vector2(-16.86338, 29.578445)]
@@ -6992,7 +6992,7 @@ tracks/33/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin:rotation")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.54057986, 1.631882850614698, 0.111670084]
@@ -7004,7 +7004,7 @@ tracks/34/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin/LFoot:position")
 tracks/34/interp = 1
 tracks/34/loop_wrap = true
 tracks/34/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(11, 0), Vector2(11, 0), Vector2(11, 0)]
@@ -7016,7 +7016,7 @@ tracks/35/path = NodePath("Skeleton2D/Hip/LHip/LLeg/LShin/LFoot:rotation")
 tracks/35/interp = 1
 tracks/35/loop_wrap = true
 tracks/35/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.0, 0.0, 0.0]
@@ -7028,7 +7028,7 @@ tracks/36/path = NodePath("Skeleton2D/Hip/RHip:position")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
@@ -7040,7 +7040,7 @@ tracks/37/path = NodePath("Skeleton2D/Hip/RHip:rotation")
 tracks/37/interp = 1
 tracks/37/loop_wrap = true
 tracks/37/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.29186925, 0.29186878, 0.45195112]
@@ -7052,7 +7052,7 @@ tracks/38/path = NodePath("Skeleton2D/Hip/RHip/RLeg:position")
 tracks/38/interp = 1
 tracks/38/loop_wrap = true
 tracks/38/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(9.99773, 34.99407), Vector2(9.997734, 34.994095), Vector2(9.99785, 34.994015)]
@@ -7064,7 +7064,7 @@ tracks/39/path = NodePath("Skeleton2D/Hip/RHip/RLeg:rotation")
 tracks/39/interp = 1
 tracks/39/loop_wrap = true
 tracks/39/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [0.00022146467, 0.00022074858, 0.9429153]
@@ -7076,7 +7076,7 @@ tracks/40/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin:position")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [Vector2(-1.9916458, 32.97964), Vector2(-1.9916582, 32.979572), Vector2(-1.9915085, 32.979572)]
@@ -7088,7 +7088,7 @@ tracks/41/path = NodePath("Skeleton2D/Hip/RHip/RLeg/RShin:rotation")
 tracks/41/interp = 1
 tracks/41/loop_wrap = true
 tracks/41/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.49),
+"times": PackedFloat32Array(0, 0.1, 0.26666668),
 "transitions": PackedFloat32Array(2, 2, 1),
 "update": 0,
 "values": [-0.1441558, 1.361356816555577, 0.31186754]
@@ -7100,7 +7100,7 @@ tracks/42/path = NodePath("Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForea
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
-"times": PackedFloat32Array(0, 0.18),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(2, 2),
 "update": 0,
 "values": [Vector2(-0.68, -0.68), Vector2(0.68, -0.68)]
@@ -8755,7 +8755,7 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_ude3g"]
 filter_enabled = true
-filters = [".", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:scale", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForearm:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForearm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder:rotation", "Skeleton2D/Hip/Torso:position", "Skeleton2D/Hip/Torso:rotation"]
+filters = [".", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword/Marker2D/DrawMarker2D:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword/Marker2D/DrawMarker2D:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword/Marker2D:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword/Marker2D:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword:scale", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder:position", "Skeleton2D/Hip/Torso/UpperTorso/LShoulder:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForearm:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm/RForearm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm:rotation", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder:position", "Skeleton2D/Hip/Torso/UpperTorso/RShoulder:rotation", "Skeleton2D/Hip/Torso:position", "Skeleton2D/Hip/Torso:rotation"]
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_ft8w5"]
 input_0/name = "slash 1"
@@ -8771,17 +8771,18 @@ input_1/reset = true
 animation = &"walljump hold"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_v68he"]
+graph_offset = Vector2(-544.89453, 128.22153)
 nodes/output/position = Vector2(640, 240)
 nodes/WalkingAttackOneShot/node = SubResource("AnimationNodeOneShot_ude3g")
-nodes/WalkingAttackOneShot/position = Vector2(120, 160)
+nodes/WalkingAttackOneShot/position = Vector2(120, 180)
 nodes/Run/node = SubResource("AnimationNodeAnimation_4wape")
 nodes/Run/position = Vector2(-820, 320)
 nodes/SlashStateMachine/node = SubResource("AnimationNodeStateMachine_yb677")
-nodes/SlashStateMachine/position = Vector2(-440, 900)
+nodes/SlashStateMachine/position = Vector2(-540, 840)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_h54ih")
 nodes/Idle/position = Vector2(-820, 40)
 nodes/MovementTransition/node = SubResource("AnimationNodeTransition_jmcll")
-nodes/MovementTransition/position = Vector2(-400, 180)
+nodes/MovementTransition/position = Vector2(-460, 160)
 nodes/Walk/node = SubResource("AnimationNodeAnimation_825xp")
 nodes/Walk/position = Vector2(-820, 180)
 nodes/Skid/node = SubResource("AnimationNodeAnimation_fk5o5")
@@ -8795,11 +8796,11 @@ nodes/Skid/position = Vector2(-820, 460)
 "nodes/Walljump Hold/node" = SubResource("AnimationNodeAnimation_ji083")
 "nodes/Walljump Hold/position" = Vector2(-680, 460)
 nodes/MovementSpeedScale/node = SubResource("AnimationNodeTimeScale_ft8w5")
-nodes/MovementSpeedScale/position = Vector2(-240, 180)
+nodes/MovementSpeedScale/position = Vector2(-80, 220)
 nodes/WalkingAttackTransition/node = SubResource("AnimationNodeTransition_ft8w5")
-nodes/WalkingAttackTransition/position = Vector2(-120, 440)
+nodes/WalkingAttackTransition/position = Vector2(-220, 460)
 "nodes/Quick Slash 1/node" = SubResource("AnimationNodeAnimation_0kmp4")
-"nodes/Quick Slash 1/position" = Vector2(-360, 700)
+"nodes/Quick Slash 1/position" = Vector2(-460, 680)
 nodes/JumpSlashStateMachine/node = SubResource("AnimationNodeStateMachine_spxdj")
 nodes/JumpSlashStateMachine/position = Vector2(-120, 680)
 nodes/FullAttackOneShot/node = SubResource("AnimationNodeOneShot_h54ih")
@@ -8829,7 +8830,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="Torso" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1742037786]
 position = Vector2(6.1035156e-05, -39)
-scale = Vector2(1.0000149, 1.0000149)
+scale = Vector2(0.9999881, 0.9999881)
 rest = Transform2D(1, -3.019916e-07, 3.019916e-07, 1, 6.1035156e-05, -39)
 editor_settings/show_bone_gizmo = false
 
@@ -8852,7 +8853,7 @@ editor_settings/show_bone_gizmo = false
 [node name="LArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/LShoulder" unique_id=31474933]
 position = Vector2(-25.44032, -22.6181)
 rotation = 1.8603752
-scale = Vector2(0.99984485, 0.99984485)
+scale = Vector2(0.9998465, 0.9998465)
 rest = Transform2D(-0.2855423, 0.95834297, -0.95834297, -0.2855423, -25.44032, -22.6181)
 editor_settings/show_bone_gizmo = false
 
@@ -8884,7 +8885,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="RArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/RShoulder" unique_id=702959334]
 position = Vector2(15.677861, 30.193943)
-scale = Vector2(0.9998725, 0.9998725)
+scale = Vector2(0.99987257, 0.99987257)
 rest = Transform2D(0.9999811, 1.7484226e-07, -1.7484226e-07, 0.9999811, 15.677861, 30.193943)
 editor_settings/show_bone_gizmo = false
 
@@ -8892,6 +8893,15 @@ editor_settings/show_bone_gizmo = false
 position = Vector2(7.781165, 24.072977)
 rest = Transform2D(1, 0, 0, 1, 7.781165, 24.072977)
 editor_settings/show_bone_gizmo = false
+
+[node name="BackSword" type="Sprite2D" parent="Skeleton2D/Hip/Torso" unique_id=1341833988]
+visible = false
+z_index = -1
+position = Vector2(24.873, -59.693)
+rotation = 0.5235988
+scale = Vector2(0.68, -0.68)
+texture = ExtResource("2_ft8w5")
+offset = Vector2(0, -95)
 
 [node name="LHip" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1380781554]
 rotation = -0.15848422
@@ -8901,14 +8911,14 @@ editor_settings/show_bone_gizmo = false
 
 [node name="LLeg" type="Bone2D" parent="Skeleton2D/Hip/LHip" unique_id=1228076491]
 position = Vector2(-9.998047, 34.97052)
-scale = Vector2(0.9998292, 0.9998292)
+scale = Vector2(0.99983066, 0.99983066)
 rest = Transform2D(1.0001165, 0, 0, 1.0001165, -9.998047, 34.97052)
 editor_settings/show_bone_gizmo = false
 
 [node name="LShin" type="Bone2D" parent="Skeleton2D/Hip/LHip/LLeg" unique_id=559136609]
 position = Vector2(-16.863478, 29.578644)
 rotation = 0.1611933
-scale = Vector2(0.99989885, 0.99989885)
+scale = Vector2(0.9998845, 0.9998845)
 rest = Transform2D(0.987033, 0.16049558, -0.16049558, 0.987033, -16.863478, 29.578644)
 editor_settings/show_bone_gizmo = false
 
@@ -8920,25 +8930,26 @@ editor_settings/show_bone_gizmo = false
 
 [node name="RHip" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1132701493]
 rotation = 0.005981187
-scale = Vector2(0.9998514, 0.9998514)
+scale = Vector2(0.99985087, 0.99985087)
 rest = Transform2D(0.99998105, 0.0059811454, -0.0059811454, 0.99998105, 0, 0)
 editor_settings/show_bone_gizmo = false
 
 [node name="RLeg" type="Bone2D" parent="Skeleton2D/Hip/RHip" unique_id=1294378950]
 position = Vector2(9.997742, 34.99414)
 rotation = -6.324449e-05
-scale = Vector2(0.99990845, 0.99990845)
+scale = Vector2(0.9999033, 0.9999033)
 rest = Transform2D(0.9999986, -6.3244406e-05, 6.3244406e-05, 0.9999986, 9.997742, 34.99414)
 editor_settings/show_bone_gizmo = false
 
 [node name="RShin" type="Bone2D" parent="Skeleton2D/Hip/RHip/RLeg" unique_id=800142636]
 position = Vector2(-1.9916091, 32.97964)
-scale = Vector2(0.9999181, 0.9999181)
+scale = Vector2(0.99990153, 0.99990153)
 rest = Transform2D(0.99999774, 0, 0, 0.99999774, -1.9916091, 32.97964)
 editor_settings/show_bone_gizmo = false
 
 [node name="RFoot" type="Bone2D" parent="Skeleton2D/Hip/RHip/RLeg/RShin" unique_id=1970414343]
 position = Vector2(11, 0)
+scale = Vector2(0.9999998, 0.9999998)
 rest = Transform2D(1, 0, 0, 1, 11, 0)
 editor_settings/show_bone_gizmo = false
 

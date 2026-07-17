@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://od76in08sb1n"]
+
+[ext_resource type="Script" uid="uid://dfkfts2hop4qr" path="res://Scenes/Attacks/Hitbox.gd" id="1_trrjv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v68he"]
+radius = 189.0238
+
+[node name="SpinSlashHitbox" type="Area2D" unique_id=754491834]
+script = ExtResource("1_trrjv")
+metadata/_custom_type_script = "uid://dfkfts2hop4qr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=850149779]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_v68he")

@@ -2,7 +2,7 @@
 class_name Hurtbox
 extends Area2D
 
-@onready var minifigureOwner: Minifigure = owner if owner is Minifigure else null
+#@onready var minifigureOwner: Minifigure = owner if owner is Minifigure else null
 
 func _ready():
 	monitoring = false
@@ -14,5 +14,10 @@ func _ready():
 		set_collision_layer_value(7, true)
 
 func receive_hit(damage: int):
-	if minifigureOwner:
-		minifigureOwner.health -= damage
+	'''if minifigureOwner:
+		minifigureOwner.health -= damage'''
+	if get_parent().has_method("take_damage"):
+		get_parent().take_damage(damage)
+	else:
+		print("Owner has no health stat!")
+		print(owner)

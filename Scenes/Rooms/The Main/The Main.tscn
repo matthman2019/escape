@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://n7b0xvlbe888" path="res://Scenes/Rooms/The Main/Story Areas/akzi_intro.gd" id="20_6bvhb"]
 [ext_resource type="PackedScene" uid="uid://bc1h0jki1teog" path="res://Scenes/RoomChanges/ExitPoint.tscn" id="20_jgpnf"]
 [ext_resource type="Texture2D" uid="uid://b7b0kkhj0i616" path="res://Assets/Images/bigMap.png" id="24_6bvhb"]
+[ext_resource type="Script" uid="uid://chcnsuoqsbike" path="res://Scenes/Rooms/The Main/hit_me.gd" id="25_3oi2v"]
+[ext_resource type="Script" uid="uid://wouwcn0f42t3" path="res://Scenes/Attacks/Hurtbox.gd" id="25_gvarn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_erwvk"]
 texture = ExtResource("2_2pomx")
@@ -63,6 +65,9 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 6
 sources/1 = SubResource("TileSetAtlasSource_6bvhb")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v68he"]
+size = Vector2(288, 224)
+
 [node name="The Main" type="Node2D" unique_id=407698587]
 script = ExtResource("1_qcmis")
 roomName = 2
@@ -94,28 +99,28 @@ script = ExtResource("7_0dfse")
 position = Vector2(2464, 864)
 
 [node name="LShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="1" unique_id=1068731601]
-scale = Vector2(0.99984896, 0.99984896)
+scale = Vector2(0.9998504, 0.9998504)
 
 [node name="LArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/LShoulder" index="0" unique_id=31474933]
-scale = Vector2(0.99985015, 0.99985015)
+scale = Vector2(0.9998446, 0.9998446)
 
 [node name="RShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="2" unique_id=1668157178]
-scale = Vector2(1.0000252, 1.0000252)
+scale = Vector2(1.0000222, 1.0000222)
 
 [node name="RArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/RShoulder" index="0" unique_id=702959334]
-scale = Vector2(0.9999015, 0.9999015)
+scale = Vector2(0.99990135, 0.99990135)
 
 [node name="LHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="1" unique_id=1380781554]
-scale = Vector2(1.0000006, 1.0000006)
+scale = Vector2(0.99991393, 0.99991393)
 
 [node name="LLeg" parent="Player/Skeleton2D/Hip/LHip" index="0" unique_id=1228076491]
-scale = Vector2(0.9998367, 0.9998367)
+scale = Vector2(0.9998309, 0.9998309)
 
 [node name="LShin" parent="Player/Skeleton2D/Hip/LHip/LLeg" index="0" unique_id=559136609]
 scale = Vector2(0.99985975, 0.99985975)
 
 [node name="RHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="2" unique_id=1132701493]
-scale = Vector2(0.99985313, 0.99985313)
+scale = Vector2(0.9998497, 0.9998497)
 
 [node name="RLeg" parent="Player/Skeleton2D/Hip/RHip" index="0" unique_id=1294378950]
 scale = Vector2(0.9998801, 0.9998801)
@@ -259,5 +264,26 @@ texture = ExtResource("24_6bvhb")
 [node name="SpeedBooster" parent="Temp" unique_id=2086147259 instance=ExtResource("7_2w0kl")]
 position = Vector2(8096, 1184)
 collectibleType = 6
+
+[node name="HitMe" type="Polygon2D" parent="." unique_id=1167248742]
+z_index = -2
+position = Vector2(7104, 864)
+polygon = PackedVector2Array(-160.00003, -128, -160.00003, 96.00003, 127.99994, 96.00003, 127.99994, -128)
+uv = PackedVector2Array(-155.5, -120, -153.5, 106, 134.5, 101, 129.5, -121)
+script = ExtResource("25_3oi2v")
+
+[node name="Hurtbox" type="Area2D" parent="HitMe" unique_id=1284954916]
+script = ExtResource("25_gvarn")
+metadata/_custom_type_script = "uid://wouwcn0f42t3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitMe/Hurtbox" unique_id=1161167652]
+position = Vector2(-16, -16)
+shape = SubResource("RectangleShape2D_v68he")
+
+[node name="ProgressBar" type="ProgressBar" parent="HitMe" unique_id=1347855127]
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 128.0
+offset_bottom = -128.0
 
 [editable path="Player"]

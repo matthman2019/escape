@@ -6,8 +6,6 @@ class_name Minifigure extends CharacterBody2D
 		queue_redraw()
 @export var fists : bool = false
 
-@onready var SFX = $"../SFX"
-
 ## Whether this minifigure can move.
 ## (Used for globally freezing all minifigures.
 ## For instance, on the player, all inputs are ignored.)
@@ -22,6 +20,10 @@ signal healthChanged(health: int)
 	set(value):
 		health = clampi(value, 0, maxHealth)
 		healthChanged.emit(health)
+## Takes damage.
+## This function serves as a global name for a thing that can take damage, though.
+func take_damage(damage: int):
+	health -= damage
 
 func _ready():
 	$AnimationPlayer.play("idle")

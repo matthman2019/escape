@@ -14,7 +14,9 @@ var wallholdMaxSpeed: float = 100
 
 var onGround: bool = true
 var timeSinceOnGround: float = 0
+var timeSinceWallHold: float = 0
 var coyoteJumpTime: float = 0.3
+var walljumpCoyoteTime: float = 0.1
 var walking: bool = true
 var walkDirection: int = 0 # -1 is left, 1 is right, 0 is neither
 var lastWalkDirection: int = 1 # may need to be changed when saving is addedF
@@ -39,12 +41,12 @@ func _ready() -> void:
 	loadSave()
 	Save.updateSaveVariables.connect(updateSave)
 	Globals.player = self
-	_unequipSword()
 	
 	# god mode for when we're main scene
 	if get_tree().current_scene == self:
 		gravityPower = 0
-		position = Vector2(1920/2, 1080/2)
+		position = Vector2(960, 540)
+	_unequipSword()
 
 ## applies acceleration to velocity.
 func _apply_vectors(_delta: float):
@@ -88,6 +90,7 @@ func jump():
 			velocity.y -= abs(velocity.x) / 9
 	
 	elif wallHolding and velocity.y > 0:
+		wallHolding = false
 		velocity.y = -jumpPower
 		velocity.x = -3000 * lastWalkDirection
 		_startWalljumpFreeze()
@@ -166,7 +169,7 @@ func _tallyBoostHoldTime(delta: float):
 			auraColor = Color.BLACK
 			boostChargeLevel = 0
 var attackHeld: float = 0
-func _tallyAttackHoldTime(delta: float):
+func _tallyAttackHoldTime(_delta: float):
 	# deactivate any boost charge
 	boostChargeLevel = 0
 	boostHeld = 0
@@ -188,6 +191,7 @@ var attacking: bool = false
 @onready var swordLungeSound: AudioStream = preload("res://Assets/Audio/sfx/Sword/roblox-sword-lunge-made-with-Voicemod.mp3")
 @onready var slashAttackHitbox: PackedScene = preload("res://Scenes/Attacks/Player/Slash1.tscn")
 @onready var jumpSlashAttackHitbox: PackedScene = preload("res://Scenes/Attacks/Player/JumpSlash.tscn")
+@onready var spinSlashHitbox: PackedScene = preload("res://Scenes/Attacks/Player/SpinSlash.tscn")
 ## Activate attack
 func _activateWeakAttack():
 	Globals.sfx.playSoundEffect(weakSlashSound)
@@ -236,7 +240,6 @@ func _activateComboSlash():
 # the following 3 functions are called by their respective animations
 # to return the animationtree to normal
 func _slash1Finished():
-	print(currentSlashComboLevel)
 	if currentSlashComboLevel > 1:
 		return
 	animationTree.set("parameters/SlashStateMachine/conditions/endAtSlash1", true)
@@ -258,13 +261,23 @@ func _activateJumpSlashAttack():
 	currentSlashComboLevel = 0
 	# by the way, the logic for spin slash is inside the animation tree,
 	# inside of the transitions of JumpSlashStateMachine. Check the expressions.
+	
+	# first, we go flying
 	gravityPower *= 1.25
 	canWallHold = false
+	var newSpinSlash: Hitbox
+	if obtainedSpinSlash: # make spin slash hitbox if necessary
+		newSpinSlash = spinSlashHitbox.instantiate()
+		newSpinSlash.setup(1, 100, true, true)
+		add_child(newSpinSlash)
 	while not onGround:
 		await get_tree().process_frame
+	
+	# then land and hit!
 	gravityPower /= 1.25
 	canWallHold = true
-	# then land and hit!
+	if newSpinSlash != null:
+		newSpinSlash.queue_free()
 	animationTree.set("parameters/JumpSlashStateMachine/conditions/landJumpSlash", true)
 	Globals.sfx.playSoundEffect(swordLungeSound)
 	var newSlash : Hitbox = jumpSlashAttackHitbox.instantiate()
@@ -323,7 +336,7 @@ func _startHiJumpAura():
 	preload("res://Assets/Audio/sfx/simple-whoosh.wav"),
 ]
 func _playBoostSoundEffect():
-	SFX.playSoundEffect(boostSounds.pick_random())
+	Globals.sfx.playSoundEffect(boostSounds.pick_random())
 
 func updateSave():
 	Save.obtainedBoost = obtainedBoost
@@ -401,19 +414,24 @@ func _handleDisabledMovement():
 	boostChargeLevel = 0
 
 @onready var sword: Sprite2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword
+@onready var backSword: Sprite2D = $Skeleton2D/Hip/Torso/BackSword
 @onready var LForearm: Bone2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm
 @onready var torso: Bone2D = $Skeleton2D/Hip/Torso
 
 func _equipSword():
-	sword.reparent(LForearm)
+	'''sword.reparent(LForearm)
 	sword.rotation_degrees = -60
 	sword.z_index = 1
-	sword.position = Vector2.ZERO
+	sword.position = Vector2.ZERO'''
+	sword.visible = true
+	backSword.visible = false
 func _unequipSword():
-	sword.reparent(torso)
+	'''sword.reparent(torso)
 	sword.rotation_degrees = 30
 	sword.z_index = -1
-	sword.position = Vector2(24.873, -57.693)
+	sword.position = Vector2(24.873, -57.693)'''
+	backSword.visible = true
+	sword.visible = false
 
 ## Process inputs into walking or jumping.
 func _processInputs(delta: float):
@@ -433,7 +451,7 @@ func _processInputs(delta: float):
 		_clampVelocity(maxRunSpeed)
 	else:
 		_clampVelocity(maxWalkSpeed)
-	if input_dir.y < 0:
+	if Input.is_action_pressed("jump") or input_dir.y < 0:
 		jump()
 	
 	# boost (or sword attacks)
@@ -463,6 +481,7 @@ func _processAnimations():
 	# maybe use an animation tree eventually
 	var speed = 1
 	var anim = "idle"
+	# animationPlayer.play("slash 2")
 	
 	# first, scale (direction)
 	# operations if walking
@@ -522,10 +541,14 @@ func _isValueInRange(value: float, center: float, margin: float) -> bool:
 	return value >= min_val and value <= max_val
 
 func _setStartingPhysicsVariables(delta: float):
-	wallHolding = false # we assume we're not wallholding every frame
+	# wallHolding = false # we assume we're not wallholding every frame
 	timeSinceOnGround += delta
+	timeSinceWallHold += delta
 	if timeSinceOnGround > coyoteJumpTime: # coyote jump
 		onGround = false
+	if timeSinceWallHold > walljumpCoyoteTime:
+		wallHolding = false
+		
 
 const HALFPI = PI/2
 func _physics_process(delta: float) -> void:
@@ -555,6 +578,7 @@ func _physics_process(delta: float) -> void:
 				_backOnGround() # go back on ground
 			elif canWallHold and (is_equal_approx(normalAngle, 0.0) or is_equal_approx(normalAngle, -PI)):
 				wallHolding = true
+				timeSinceWallHold = 0
 
 # @onready var skeleton = $Skeleton2D
 func _draw() -> void:

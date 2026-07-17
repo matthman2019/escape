@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cungvn6ucdwra"]
 
-[ext_resource type="Script" uid="uid://dfkfts2hop4qr" path="res://Scenes/Player/Hitbox.gd" id="1_tq0nh"]
+[ext_resource type="Script" uid="uid://dfkfts2hop4qr" path="res://Scenes/Attacks/Hitbox.gd" id="1_tq0nh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gwhah"]
 radius = 94.04786
