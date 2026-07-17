@@ -31,7 +31,7 @@ var obtainedMagRail: bool = false
 var obtainedBoard: bool = false
 var metGenius: bool = false
 
-var autosaveTime: int = 45
+var autosaveTime: int = 5
 @export var playtime: float = 1.0
 
 ## Variables that don't need to be written to save.
@@ -128,6 +128,7 @@ func _process(delta: float):
 	playtime += delta
 # on close
 func _notification(what: int) -> void:
+	# for some reason this doesn't run fast enough on the web
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		print("Quit request received. Saving...")
 		save()

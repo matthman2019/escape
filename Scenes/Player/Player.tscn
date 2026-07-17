@@ -8853,7 +8853,7 @@ editor_settings/show_bone_gizmo = false
 [node name="LArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/LShoulder" unique_id=31474933]
 position = Vector2(-25.44032, -22.6181)
 rotation = 1.8603752
-scale = Vector2(0.99984545, 0.99984545)
+scale = Vector2(0.9998444, 0.9998444)
 rest = Transform2D(-0.2855423, 0.95834297, -0.95834297, -0.2855423, -25.44032, -22.6181)
 editor_settings/show_bone_gizmo = false
 
@@ -8885,7 +8885,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="RArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/RShoulder" unique_id=702959334]
 position = Vector2(15.677861, 30.193943)
-scale = Vector2(0.9998725, 0.9998725)
+scale = Vector2(0.99987257, 0.99987257)
 rest = Transform2D(0.9999811, 1.7484226e-07, -1.7484226e-07, 0.9999811, 15.677861, 30.193943)
 editor_settings/show_bone_gizmo = false
 
@@ -8911,7 +8911,7 @@ editor_settings/show_bone_gizmo = false
 
 [node name="LLeg" type="Bone2D" parent="Skeleton2D/Hip/LHip" unique_id=1228076491]
 position = Vector2(-9.998047, 34.97052)
-scale = Vector2(0.99983203, 0.99983203)
+scale = Vector2(0.99983144, 0.99983144)
 rest = Transform2D(1.0001165, 0, 0, 1.0001165, -9.998047, 34.97052)
 editor_settings/show_bone_gizmo = false
 
@@ -8930,14 +8930,14 @@ editor_settings/show_bone_gizmo = false
 
 [node name="RHip" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1132701493]
 rotation = 0.005981187
-scale = Vector2(0.9998518, 0.9998518)
+scale = Vector2(0.99985445, 0.99985445)
 rest = Transform2D(0.99998105, 0.0059811454, -0.0059811454, 0.99998105, 0, 0)
 editor_settings/show_bone_gizmo = false
 
 [node name="RLeg" type="Bone2D" parent="Skeleton2D/Hip/RHip" unique_id=1294378950]
 position = Vector2(9.997742, 34.99414)
 rotation = -6.324449e-05
-scale = Vector2(0.99990326, 0.99990326)
+scale = Vector2(0.9999033, 0.9999033)
 rest = Transform2D(0.9999986, -6.3244406e-05, 6.3244406e-05, 0.9999986, 9.997742, 34.99414)
 editor_settings/show_bone_gizmo = false
 
