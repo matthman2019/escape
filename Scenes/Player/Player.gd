@@ -1,39 +1,74 @@
 @tool
 class_name Player extends Minifigure
 
+## Powerups interact with this signal.
 signal obtainCollectible
 
+#region variables
+## Mini man's current acceleration.
 var acceleration : Vector2 = Vector2.ZERO
+## Mini man's velocity is multiplied by this every frame when friction is present.
 var frictionConstant: float = 0.9
+## Mini man's walk speed. This is how much he accelerates every frame.
 var walkSpeed: float = 15
+## Mini man's max walking speed. Speed is loosely clamped to this when walking.
 var maxWalkSpeed: float = 75
+## Maximum running speed. Speed is loosely clamped to this when running.
 var maxRunSpeed: float = 1000
-var jumpPower: float = 1000 # put in a positive value; the function jump() makes it negative
+## Mini man's jump power. Put in a positive value; the jump() function makes it negative y.
+var jumpPower: float = 1000
+## Gravity's power.
 var gravityPower: float = 50
+## The max speed mini man can slide down a wall.
 var wallholdMaxSpeed: float = 100
 
+## Whether mini man is on the ground. Note that this can be true with coyote time.
 var onGround: bool = true
+## Time since last on the ground.
 var timeSinceOnGround: float = 0
+## Time since last holding a wall.
 var timeSinceWallHold: float = 0
+## If timeSinceOnGround exceeds this, lose the ability to jump (onGround becomes false)
 var coyoteJumpTime: float = 0.3
-var walljumpCoyoteTime: float = 0.1
-var walking: bool = true
-var walkDirection: int = 0 # -1 is left, 1 is right, 0 is neither
-var lastWalkDirection: int = 1 # may need to be changed when saving is addedF
+## If timeSinceWallHold exceeds this, lose the ability to walljump (canWallJump becomes false)
+var walljumpCoyoteTime: float = 0.2
+## Whether mini man is currently walking.
+var walking: bool = false
+## The current walk direction, it's essentially the player's input but can be modified by other things.
+## -1 is left, 0 is neither, 1 is right
+var walkDirection: int = 0
+## The last direction mini man walked in. Same values as walk direction, but no 0.
+var lastWalkDirection: int = 1
+## The last direction of a wall that mini man held on. Same values as walk direction, but no 0.
+var lastWallHoldDirection: int = 1
+## Whether miniman is skidding to stop right now.
 var skidStopping: bool = false
+## Whether mini man is running right now.
 var running: bool = true
+## Whether mini man was running when he jumped or not.
 var runJumping: bool = false
+## The speed threshold to start a running jump.
 var runJumpSpeedThreshold: int = 200
+## Whether mini man is wall holding right now. This is NOT affected by coyote time.
 var wallHolding: bool = false
+## Whether mini man can wall jump; this is affected by coyote time.
+var canWallJump: bool = false
+## Whether mini man can wall hold; this is usually set to false when jump attacking.
 var canWallHold: bool = true
+## Mini man's input freezes when he wall jumps, this is a helper variable for that.
+## UPDATE: Mini man's jump doesn't freeze, but I'm not deleting this variable just yet.
 var wallJumpFreeze: bool = false
 
+## Whether mini man's watch is visible.
 var watchEnabled: bool = true
+## Whether mini man has his sword out and can attack.
 var combatMode: bool = false
+## The position where mini man should respawn.
+@onready var respawnPosition: Vector2 = Vector2(position)
 
-# var auraColor: Color = Color.BLACK # black means no aura
+#endregion
 
-
+#region rudimentary physics
 # _ready is just binding to signals and loading.
 # we also mark ourselves as the player in Globals.
 func _ready() -> void:
@@ -67,7 +102,7 @@ func _friction(constant: float):
 	
 	# wallhold friction
 	if wallHolding:
-		velocity.y = clamp(velocity.y, -1000, wallholdMaxSpeed)
+		velocity.y = clamp(velocity.y, -10000000, wallholdMaxSpeed)
 	if wallJumpFreeze:
 		velocity.x *= constant
 
@@ -89,10 +124,11 @@ func jump():
 			runJumping = true
 			velocity.y -= abs(velocity.x) / 9
 	
-	elif wallHolding and velocity.y > 0:
+	elif canWallJump and velocity.y > 0:
 		wallHolding = false
+		canWallJump = false
 		velocity.y = -jumpPower
-		velocity.x = -3000 * lastWalkDirection
+		velocity.x = -3000 * lastWallHoldDirection
 		_startWalljumpFreeze()
 
 ## Freezes inputs for a little bit after walljumping. Currently does nothing.
@@ -138,36 +174,9 @@ func _processWalk(input_x: float):
 		walking = false
 		walkDirection = 0
 
-@onready var boostProgressBar = $"../UI/Control/BoostReloadBar"
-var boosting: bool = false
-var boostAnimFreeze = false
-var boostRecharge: float = 2.0
-var hiJumpRecharge: float = 2.0
-## how long one has to hold for boost to become hi jump
-var highJumpTime: float = .5
-var boostHeld: float = 0
-var boostChargeLevel: int = 0
-func _tallyBoostHoldTime(delta: float):
-	# deactivate any attack charge
-	attackHeld = 0
-	if boosting:
-		return
-	if not Input.is_action_pressed("boost"):
-		if boostHeld <= 0:
-			return
-		_applyBoost()
-		boostHeld = 0
-	else:
-		boostHeld += delta
-		if obtainedBoost:
-			auraColor = Color.YELLOW
-			boostChargeLevel = 1
-			if boostHeld > highJumpTime and obtainedHiJump:
-				auraColor = Color.GREEN
-				boostChargeLevel = 2
-		else:
-			auraColor = Color.BLACK
-			boostChargeLevel = 0
+#endregion
+
+#region attack
 var attackHeld: float = 0
 func _tallyAttackHoldTime(_delta: float):
 	# deactivate any boost charge
@@ -287,9 +296,41 @@ func _activateJumpSlashAttack():
 	await newSlash.attackDone
 	canMove = true
 	
+#endregion
 
+#region boost
 
+@onready var UI : UILayer = $"../UI"
+var boosting: bool = false
+var boostAnimFreeze = false
+var boostRecharge: float = 2.0
+var hiJumpRecharge: float = 2.0
+## how long one has to hold for boost to become hi jump
+var highJumpTime: float = .5
+var boostHeld: float = 0
+var boostChargeLevel: int = 0
 
+func _tallyBoostHoldTime(delta: float):
+	# deactivate any attack charge
+	attackHeld = 0
+	if boosting:
+		return
+	if not Input.is_action_pressed("boost"):
+		if boostHeld <= 0:
+			return
+		_applyBoost()
+		boostHeld = 0
+	else:
+		boostHeld += delta
+		if obtainedBoost:
+			auraColor = Color.YELLOW
+			boostChargeLevel = 1
+			if boostHeld > highJumpTime and obtainedHiJump:
+				auraColor = Color.GREEN
+				boostChargeLevel = 2
+		else:
+			auraColor = Color.BLACK
+			boostChargeLevel = 0
 ## Apply Boost (or Hi Jump)
 func _applyBoost():
 	if boosting:
@@ -314,7 +355,7 @@ func _applyBoost():
 func _startBoostReload(time: float):
 	var tree = get_tree()
 	boosting = true
-	boostProgressBar.showReload(time)
+	UI.showBoostReload(time)
 	await tree.create_timer(time).timeout
 	while not onGround:
 		await tree.process_frame
@@ -337,7 +378,9 @@ func _startHiJumpAura():
 ]
 func _playBoostSoundEffect():
 	Globals.sfx.playSoundEffect(boostSounds.pick_random())
+#endregion
 
+#region save
 func updateSave():
 	Save.obtainedBoost = obtainedBoost
 	Save.obtainedHiJump = obtainedHiJump
@@ -349,6 +392,7 @@ func updateSave():
 	Save.obtainedMagRail = obtainedMagRail
 	Save.obtainedBoard = obtainedBoard
 	Save.playerPosition = position
+	Save.playerHealth = health
 func loadSave():
 	obtainedBoost = Save.obtainedBoost
 	obtainedHiJump = Save.obtainedHiJump
@@ -359,16 +403,22 @@ func loadSave():
 	obtainedSmash = Save.obtainedSmash
 	obtainedMagRail = Save.obtainedMagRail
 	obtainedBoard = Save.obtainedBoard
-	if Save.loadingFromRoomChange:
+	health = Save.playerHealth
+	if Save.loadingCircumstance == Save.LoadingCircumstance.ROOMCHANGE:
 		print("Player: Going to Entry Point")
 		for entryPoint: EntryPoint in get_parent().find_children("*", "EntryPoint", true):
 			if entryPoint.roomComingFrom == Save.currentRoom:
 				position = entryPoint.position
 				print("Found entry point and moved to it!")
 				break
+	elif Save.loadingCircumstance == Save.LoadingCircumstance.DEATH:
+		health = maxHealth # get all health back
+		position = respawnPosition
 	else:
 		position = Save.playerPosition
+#endregion
 
+#region collectibles
 var obtainedBoost: bool = false
 var obtainedHiJump: bool = false
 var obtainedFireSuit: bool = false
@@ -404,6 +454,7 @@ func _getCollectible(collectibleName: Globals.Collectibles):
 		_:
 			pass
 	collectibleAquisition.activate(Globals.CollectibleNameOnAquisition[collectibleName])
+#endregion
 
 ## Sets the necessary variables when movement is disabled
 func _handleDisabledMovement():
@@ -413,25 +464,27 @@ func _handleDisabledMovement():
 	walkDirection = 0
 	boostChargeLevel = 0
 
+#region combat
 @onready var sword: Sprite2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm/Sword
 @onready var backSword: Sprite2D = $Skeleton2D/Hip/Torso/BackSword
 @onready var LForearm: Bone2D = $Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm/LForearm
 @onready var torso: Bone2D = $Skeleton2D/Hip/Torso
 
 func _equipSword():
-	'''sword.reparent(LForearm)
-	sword.rotation_degrees = -60
-	sword.z_index = 1
-	sword.position = Vector2.ZERO'''
 	sword.visible = true
 	backSword.visible = false
 func _unequipSword():
-	'''sword.reparent(torso)
-	sword.rotation_degrees = 30
-	sword.z_index = -1
-	sword.position = Vector2(24.873, -57.693)'''
 	backSword.visible = true
 	sword.visible = false
+
+## Checks if mini man has run out of health, and calls _die() if necessary.
+func _checkHealth():
+	if health <= 0:
+		_die()
+## Mini man dies.
+func _die():
+	RoomTransfer.roomReloadBecausePlayerDeath()
+#endregion
 
 ## Process inputs into walking or jumping.
 func _processInputs(delta: float):
@@ -527,12 +580,18 @@ func _processAnimations():
 	animationTree.set("parameters/MovementTransition/transition_request", anim)
 	animationTree.set("parameters/MovementSpeedScale/scale", speed)
 
+## Updates mini man's UI
+func _updateUI():
+	UI.setHealthBar(health)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	queue_redraw()
 	if Engine.is_editor_hint():
 		return
 	_processAnimations()
+	_updateUI()
+	_checkHealth()
 
 # thanks gemini!
 func _isValueInRange(value: float, center: float, margin: float) -> bool:
@@ -541,13 +600,13 @@ func _isValueInRange(value: float, center: float, margin: float) -> bool:
 	return value >= min_val and value <= max_val
 
 func _setStartingPhysicsVariables(delta: float):
-	# wallHolding = false # we assume we're not wallholding every frame
+	wallHolding = false # there's a separate variable for coyote wall jumping
 	timeSinceOnGround += delta
 	timeSinceWallHold += delta
 	if timeSinceOnGround > coyoteJumpTime: # coyote jump
 		onGround = false
 	if timeSinceWallHold > walljumpCoyoteTime:
-		wallHolding = false
+		canWallJump = false
 		
 
 const HALFPI = PI/2
@@ -578,14 +637,18 @@ func _physics_process(delta: float) -> void:
 				_backOnGround() # go back on ground
 			if not canWallHold:
 				continue
-			if is_equal_approx(normalAngle, 0.0):
+			if is_equal_approx(normalAngle, 0.0) and not walkDirection == 1:
 				wallHolding = true
+				canWallJump = true
 				timeSinceWallHold = 0
 				walkDirection = -1
-			elif is_equal_approx(normalAngle, -PI):
+				lastWallHoldDirection = -1
+			elif is_equal_approx(normalAngle, -PI) and not walkDirection == -1:
 				wallHolding = true
+				canWallJump = true
 				timeSinceWallHold = 0
 				walkDirection = 1
+				lastWallHoldDirection = 1
 				
 	'''if is_on_floor():
 		_backOnGround()
@@ -593,7 +656,6 @@ func _physics_process(delta: float) -> void:
 		wallHolding = true
 		timeSinceWallHold = 0'''
 
-# @onready var skeleton = $Skeleton2D
 func _draw() -> void:
 	var drawAura : bool = auraColor != Color.BLACK and not Engine.is_editor_hint()
 	# recursively draw limbs
@@ -635,4 +697,3 @@ func _draw() -> void:
 	
 	#draw_circle(Vector2.ZERO, 20.0, Color.BLACK)
 	#draw_line(Vector2.ZERO, Vector2(0, 100), Color.BLACK, 10, true
-	

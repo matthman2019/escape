@@ -14,9 +14,7 @@
 [ext_resource type="Script" uid="uid://ddvbyu0ltirhe" path="res://Scenes/CollectibleAquisition.gd" id="11_6jyia"]
 [ext_resource type="StyleBox" uid="uid://car8r5unomh8l" path="res://Assets/text_stylebox.tres" id="12_fay2f"]
 [ext_resource type="AudioStream" uid="uid://dn7yuo5mdm1oy" path="res://Assets/Audio/sfx/Metroid_ Zero Mission Music - Item Acquisition Fanfare.mp3" id="13_jj6ne"]
-[ext_resource type="Texture2D" uid="uid://baw3n8m3j1mpp" path="res://Assets/Images/progressBackground.svg" id="14_5io5k"]
-[ext_resource type="Texture2D" uid="uid://cd10ixor2um2w" path="res://Assets/Images/progressForeground.svg" id="15_nf7tm"]
-[ext_resource type="Script" uid="uid://0w7kjrh4tidk" path="res://Scenes/Rooms/ReloadTimerBar.gd" id="16_482eb"]
+[ext_resource type="PackedScene" uid="uid://b753h708sjybl" path="res://Scenes/UI/ui.tscn" id="16_6bvhb"]
 [ext_resource type="PackedScene" uid="uid://ce7uiaq3jd2ar" path="res://Scenes/Dialog/dialog.tscn" id="17_tqx7x"]
 [ext_resource type="PackedScene" uid="uid://ckr3koyoiaqbx" path="res://Scenes/SceneSwitch/scene_switch.tscn" id="18_au21l"]
 [ext_resource type="PackedScene" uid="uid://b1sr74fw1cpjx" path="res://Scenes/RoomChanges/EntryPoint.tscn" id="18_ominp"]
@@ -99,10 +97,10 @@ script = ExtResource("7_0dfse")
 position = Vector2(2464, 864)
 
 [node name="LShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="1" unique_id=1068731601]
-scale = Vector2(0.9998504, 0.9998504)
+scale = Vector2(0.9998481, 0.9998481)
 
 [node name="LArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/LShoulder" index="0" unique_id=31474933]
-scale = Vector2(0.9998446, 0.9998446)
+scale = Vector2(0.99984545, 0.99984545)
 
 [node name="RShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" parent_id_path=PackedInt32Array(1884260778, 2135270341) index="2" unique_id=1668157178]
 scale = Vector2(1.0000222, 1.0000222)
@@ -111,16 +109,16 @@ scale = Vector2(1.0000222, 1.0000222)
 scale = Vector2(0.99990135, 0.99990135)
 
 [node name="LHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="1" unique_id=1380781554]
-scale = Vector2(0.99991393, 0.99991393)
+scale = Vector2(0.99987286, 0.99987286)
 
 [node name="LLeg" parent="Player/Skeleton2D/Hip/LHip" index="0" unique_id=1228076491]
-scale = Vector2(0.9998309, 0.9998309)
+scale = Vector2(0.9998311, 0.9998311)
 
 [node name="LShin" parent="Player/Skeleton2D/Hip/LHip/LLeg" index="0" unique_id=559136609]
 scale = Vector2(0.99985975, 0.99985975)
 
 [node name="RHip" parent="Player/Skeleton2D/Hip" parent_id_path=PackedInt32Array(1884260778, 1270369882) index="2" unique_id=1132701493]
-scale = Vector2(0.9998497, 0.9998497)
+scale = Vector2(0.9998525, 0.9998525)
 
 [node name="RLeg" parent="Player/Skeleton2D/Hip/RHip" index="0" unique_id=1294378950]
 scale = Vector2(0.9998801, 0.9998801)
@@ -168,41 +166,19 @@ vertical_alignment = 1
 [node name="Fanfare" type="AudioStreamPlayer" parent="CollectibleAquisition" unique_id=1777624112]
 stream = ExtResource("13_jj6ne")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1176161751]
-
-[node name="Control" type="Control" parent="UI" unique_id=520788606]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BoostReloadBar" type="TextureProgressBar" parent="UI/Control" unique_id=1464123609]
-layout_mode = 1
-offset_left = 855.00006
-offset_top = 453.00003
-offset_right = 1367.0001
-offset_bottom = 965.0
-scale = Vector2(0.061627533, 0.061627533)
-value = 50.0
-fill_mode = 4
-texture_under = ExtResource("14_5io5k")
-texture_progress = ExtResource("15_nf7tm")
-tint_progress = Color(1, 1, 0, 1)
-script = ExtResource("16_482eb")
-
 [node name="DialogLayer" parent="." unique_id=850405962 instance=ExtResource("17_tqx7x")]
 visible = false
 
 [node name="SceneSwitch" parent="." unique_id=800875415 instance=ExtResource("18_au21l")]
+
+[node name="UI" parent="." unique_id=2101780520 instance=ExtResource("16_6bvhb")]
 
 [node name="StoryAreas" type="Node" parent="." unique_id=1427691314]
 
 [node name="AkziMainIntroduction" parent="StoryAreas" unique_id=1706784982 instance=ExtResource("19_rsx5i")]
 position = Vector2(3008, 768)
 script = ExtResource("20_6bvhb")
-section = 1.0
+section = 2.0
 
 [node name="RoomChanges" type="Node" parent="." unique_id=985293516]
 
@@ -213,6 +189,10 @@ roomComingFrom = 1
 [node name="ExitPoint" parent="RoomChanges" unique_id=1868751487 instance=ExtResource("20_jgpnf")]
 position = Vector2(2016, 768)
 roomExitingTo = 1
+
+[node name="ExitPoint2" parent="RoomChanges" unique_id=562541798 instance=ExtResource("20_jgpnf")]
+position = Vector2(4320, -800)
+roomExitingTo = 4
 
 [node name="Powerups" type="Node" parent="." unique_id=1516592066]
 
@@ -285,5 +265,9 @@ offset_left = -160.0
 offset_top = -160.0
 offset_right = 128.0
 offset_bottom = -128.0
+
+[node name="EntryPoint" parent="." unique_id=2003344941 instance=ExtResource("18_ominp")]
+position = Vector2(3360, -1376)
+roomComingFrom = 4
 
 [editable path="Player"]

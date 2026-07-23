@@ -77,6 +77,8 @@ enum Rooms {
 	ErrorRoom,
 	TheZone,
 	TheMain,
+	LongHallwayCutscene,
+	Red,
 }
 ## give this array the enum index of the room, and it'll give you the path back.
 ## This must be updated every time a new room is added.
@@ -84,19 +86,22 @@ var roomPaths: Array[String] = [
 	"res://Scenes/Rooms/Error Room/ErrorRoom.tscn",
 	"res://Scenes/Rooms/The Zone/The Zone.tscn",
 	"res://Scenes/Rooms/The Main/The Main.tscn",
-	
+	"res://Scenes/CutsceneRooms/LongHallway/LongHallway.tscn",
+	"res://Scenes/Rooms/Red/Red.tscn",
 ]
 var _roomMusicCategory: Array[String] = [
 	"The Zone",
 	"The Zone",
 	"The Main",
+	"Unfamiliar Zone",
+	"Red"
 ]
+
 func getRoomMusicCategory(room: Rooms) -> String:
-	if not Save.metGenius:
-		if room == Rooms.TheZone:
-			return "Unfamiliar Zone"
-		else:
-			return "Unfamiliar Main"
+	if not Save.metGenius and room == Rooms.TheZone:
+		return "Unfamiliar Zone"
+	elif not Save.metGenius and room == Rooms.TheMain:
+		return "Unfamiliar Main"
 	else:
 		return _roomMusicCategory[room]
 

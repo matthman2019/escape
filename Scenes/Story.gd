@@ -27,6 +27,9 @@ var section: float = 0.0:
 		return _section
 var _section: float
 
+func isStoryAt(chapterToCheck: int, sectionToCheck: float):
+	return chapter == chapterToCheck and section == sectionToCheck
+
 func _ready() -> void:
 	if not Save.finishedLoading:
 		await Save.FinishedLoading

@@ -1,4 +1,5 @@
 # based on this tutorial: https://www.youtube.com/watch?v=cX-vzfmzjnE
+## Area2D that can be hurt, hence the name
 class_name Hurtbox
 extends Area2D
 
@@ -14,10 +15,12 @@ func _ready():
 		set_collision_layer_value(7, true)
 
 func receive_hit(damage: int):
-	'''if minifigureOwner:
-		minifigureOwner.health -= damage'''
-	if get_parent().has_method("take_damage"):
-		get_parent().take_damage(damage)
+	var parent = get_parent()
+	
+	if parent.has_method("take_damage"):
+		parent.take_damage(damage)
+	elif parent is Minifigure:
+		parent.health -= damage
 	else:
 		print("Owner has no health stat!")
 		print(owner)

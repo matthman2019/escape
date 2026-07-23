@@ -7,17 +7,6 @@ func _ready() -> void:
 	step = 0.001
 	set_process(false)
 
-
-'''
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	value += delta
-	print(value, " ", max_value)
-	if value >= max_value:
-		visible = false
-		set_process(false)
-'''
-
 func _process(delta: float) -> void:
 	value += delta 
 	#print("Value: ", value, " | Delta: ", delta)

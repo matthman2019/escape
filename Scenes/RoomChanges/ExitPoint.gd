@@ -24,5 +24,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	
 	print("Engaging room switch!")
+	
 	# if we're a player, we're changing scenes! Exciting!
 	RoomTransfer.ChangingRoomsAlert.emit(roomExitingTo)

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://biyfn7q3aluks"]
+
+[ext_resource type="Texture2D" uid="uid://bm6gk25eu765q" path="res://Assets/Images/circle.svg" id="1_72tqp"]
+[ext_resource type="Script" uid="uid://bptp87mr3lyvf" path="res://Scenes/Rooms/Red/fire.gd" id="1_twcsn"]
+[ext_resource type="Script" uid="uid://dw5swo6fs0kvj" path="res://Scenes/Rooms/Red/FireHitbox.gd" id="3_xwq76"]
+
+[sub_resource type="Curve" id="Curve_kn0tw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_mwtnn"]
+colors = PackedColorArray(0.86435026, 0.37077007, 9.62615e-07, 1, 0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v68he"]
+size = Vector2(128, 384)
+
+[node name="Fire" type="Node2D" unique_id=1836453720]
+script = ExtResource("1_twcsn")
+
+[node name="FireParticles" type="CPUParticles2D" parent="." unique_id=1091195068]
+position = Vector2(0, 10)
+amount = 700
+texture = ExtResource("1_72tqp")
+lifetime = 0.4
+fixed_fps = 30
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(64, 200)
+direction = Vector2(0, -1)
+spread = 90.0
+gravity = Vector2(0, -200)
+initial_velocity_min = 100.0
+initial_velocity_max = 140.0
+linear_accel_min = 49.999996
+linear_accel_max = 49.999996
+damping_min = 20.0
+damping_max = 50.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+scale_amount_curve = SubResource("Curve_kn0tw")
+color_ramp = SubResource("Gradient_mwtnn")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1418663982]
+script = ExtResource("3_xwq76")
+damage = 4
+continuousHit = true
+metadata/_custom_type_script = "uid://dfkfts2hop4qr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2110462525]
+visible = false
+shape = SubResource("RectangleShape2D_v68he")

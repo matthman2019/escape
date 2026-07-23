@@ -1,14 +1,15 @@
 # I'm basing this off a tutorial: https://www.youtube.com/watch?v=cX-vzfmzjnE
+## Area2D that can damage a Hurtbox.
 class_name Hitbox
 extends Area2D
 
 signal attackDone
 
-var damage: int
-var hitboxLifetime: float
-var playerAttack: bool
+@export var damage: int
+@export var hitboxLifetime: float
+@export var playerAttack: bool
 ## Whether this hitbox hits enemies once or continuously
-var continuousHit: bool 
+@export var continuousHit: bool 
 var hitAreas: Array[Hurtbox] = []
 
 ## Call to initialize this hitbox (before adding it as a child)
@@ -29,12 +30,6 @@ func _ready() -> void:
 		add_child(timer)
 		timer.timeout.connect(_on_finish)
 		timer.call_deferred("start", hitboxLifetime)
-	
-	'''if shapeList:
-		for shape in shapeList:
-			var newShape = CollisionShape2D.new()
-			newShape.shape = shape
-			add_child(newShape)'''
 	
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)

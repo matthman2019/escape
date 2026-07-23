@@ -24,8 +24,8 @@ signal keyPressed
 signal keyReleased
 var spaceDown: bool = false
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.as_text() == "Z":
+func _unhandled_input(event: InputEvent) -> void:
+	if InputMap.event_is_action(event, "advance dialog"):
 		if event.is_pressed():
 			keyPressed.emit()
 			spaceDown = true
@@ -54,6 +54,7 @@ func _dispText(dispText: String, instantText: bool = false):
 			bracketMode = true
 		if character == "⏸":
 			await get_tree().create_timer(pauseDuration).timeout
+			index += 1
 			continue
 		if (not bracketMode) and (not spaceDown):
 			await get_tree().process_frame
@@ -82,17 +83,17 @@ func _switchImage(image: Texture2D):
 func dialog(image: Texture2D, text: String):
 	_clearDialogButtons()
 	_switchImage(image)
-	visible = true
+	showSelf()
 	await _displayTextWithKey(text, false)
-	visible = false
+	hideSelf()
 
 ## Displays dialog but hides it without user input. Occasionally useful for wistful characters.
 func dialogNoWaitForKey(image: Texture2D, text: String):
 	_clearDialogButtons()
 	_switchImage(image)
-	visible = true
+	showSelf()
 	await _dispText(text, false)
-	visible = false
+	hideSelf()
 
 func _clearDialogButtons():
 	for child in buttonContainer.get_children():
@@ -112,7 +113,7 @@ func choice(image: Texture2D, text: String, choices: Array) -> String:
 	# show dialog
 	_clearDialogButtons()
 	_switchImage(image)
-	visible = true
+	showSelf()
 	await _dispText(text)
 	
 	# show choices
@@ -121,7 +122,7 @@ func choice(image: Texture2D, text: String, choices: Array) -> String:
 		_addDialogButton(choiceText)
 	
 	var result = await dialogButtonPressed
-	visible = false
+	hideSelf()
 	return result
 
 func _ready():
@@ -142,3 +143,13 @@ func _ready():
 		await dialog(akzi, "My name is Akzi. The quiet resilience of moss is one of nature’s most overlooked marvels, thriving in places where other plants struggle and transforming forgotten corners into soft, green tapestries. Unlike towering trees or vibrant flowers that demand attention, moss grows patiently and persistently, spreading across stones, tree trunks, and damp soil with a kind of understated determination. It doesn’t rely on deep roots or elaborate structures; instead, it absorbs moisture directly through its leaves, making it remarkably adaptable in environments ranging from dense forests to urban sidewalks. This simplicity is deceptive, however, because moss plays a crucial ecological role—retaining water, preventing soil erosion, and even helping to create new soil over time by breaking down rock surfaces. In many ways, moss embodies a slower, quieter rhythm of life, one that contrasts sharply with the fast-paced world humans have constructed. It invites a closer look, rewarding those who pause long enough to notice the intricate patterns and textures that form miniature landscapes beneath their feet. Perhaps there’s something to learn from moss: a reminder that growth doesn’t always have to be loud or visible to be meaningful, and that persistence, even in the smallest forms, can leave a lasting impact on the world.")
 	else:
 		visible = false
+
+@onready var ui : UILayer = $"../UI"
+## Shows self and hides UI.
+func showSelf():
+	ui.visible = false
+	visible = true
+## Hides self and shows UI.
+func hideSelf():
+	ui.visible = true
+	visible = false

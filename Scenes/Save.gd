@@ -7,8 +7,14 @@ var awaitVariableUpdateTime = 1 # Time for scripts to update variables
 ## fires when the save file has been loaded
 signal FinishedLoading
 var finishedLoading: bool = false
-# whether we're loading from a save file or just re-loading from a room change
-var loadingFromRoomChange: bool = false
+
+enum LoadingCircumstance {
+	ROOMCHANGE,
+	DEATH,
+	SAVE
+}
+var loadingCircumstance: LoadingCircumstance = LoadingCircumstance.SAVE
+
 
 # story variables
 @warning_ignore("unused_private_class_variable")
@@ -18,6 +24,7 @@ var _storySection: float = 0.0
 
 var currentRoom: Globals.Rooms = Globals.Rooms.TheZone
 var playerPosition: Vector2 = Vector2(2939, 858)
+var playerHealth: int = 100
 
 # player powerup obtains
 var obtainedBoost: bool = false
@@ -39,7 +46,7 @@ var autosaveTime: int = 5
 var variablesToIgnore = {
 	"awaitVariableUpdateTime"=true,
 	"finishedLoading"=true,
-	"loadingFromRoomChange"=true,
+	"loadingCircumstance"=true,
 	"variablesToIgnore"=true, # I'm so meta, even this acronym
 }
 

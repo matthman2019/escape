@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bxbyip3lg03b0" path="res://Scenes/SceneSwitch/color_rect.gd" id="2_3tffa"]
 
 [node name="SceneSwitch" type="CanvasLayer" unique_id=800875415]
+layer = 3
 script = ExtResource("1_6721f")
 
 [node name="Container" type="Control" parent="." unique_id=1423664027]

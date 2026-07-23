@@ -40,7 +40,8 @@ func _ready():
 	container.anchor_right = 1
 	
 	Globals.sceneSwitch = self
-	if Save.loadingFromRoomChange:
+	if (Save.loadingCircumstance == Save.LoadingCircumstance.ROOMCHANGE 
+	or Save.loadingCircumstance == Save.LoadingCircumstance.DEATH):
 		visible = true
 		container.position.x = RIGHTPOS
 		await get_tree().create_timer(.5).timeout
