@@ -11,3 +11,6 @@ func showBoostReload(time: float):
 ## Sets the health bar
 func setHealthBar(value: float):
 	healthBar.value = value
+
+func _ready():
+	visible = true

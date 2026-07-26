@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cwq2pv6fxydcf" path="res://Scenes/Player/Player.tscn" id="9_s4fnn"]
 [ext_resource type="PackedScene" uid="uid://cydpehr5gat0c" path="res://Scenes/Akzi/akzi.tscn" id="10_w02vn"]
 [ext_resource type="Script" uid="uid://ddvbyu0ltirhe" path="res://Scenes/CollectibleAquisition.gd" id="11_ex7wm"]
+[ext_resource type="Texture2D" uid="uid://dafo0ghc4fcb4" path="res://Assets/Images/heads/Mini Man.svg" id="11_odvi0"]
 [ext_resource type="StyleBox" uid="uid://car8r5unomh8l" path="res://Assets/text_stylebox.tres" id="12_eriov"]
 [ext_resource type="AudioStream" uid="uid://dn7yuo5mdm1oy" path="res://Assets/Audio/sfx/Metroid_ Zero Mission Music - Item Acquisition Fanfare.mp3" id="13_n81yv"]
 [ext_resource type="PackedScene" uid="uid://ce7uiaq3jd2ar" path="res://Scenes/Dialog/dialog.tscn" id="17_8metf"]
@@ -126,15 +127,30 @@ Arrows to move. (WASD works too, but I don't recommend it.)
 Hold X to run!"
 horizontal_alignment = 1
 
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=1512607037]
+offset_left = 1760.0
+offset_top = -665.0
+offset_right = 2343.0
+offset_bottom = -457.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "You can press C to equip your sword.
+However, you can't use boosts when your sword is out."
+horizontal_alignment = 1
+
 [node name="HiJumpPowerup" parent="." unique_id=294126722 instance=ExtResource("7_755cf")]
 position = Vector2(5216, -32)
 collectibleType = 4
 
 [node name="Player" parent="." unique_id=1884260778 instance=ExtResource("9_s4fnn")]
 position = Vector2(2939, 858)
+headTexture = ExtResource("11_odvi0")
 
 [node name="Hip" parent="Player/Skeleton2D" parent_id_path=PackedInt32Array(1884260778, 439559604) index="0" unique_id=1270369882]
-scale = Vector2(0.99999225, 0.99999225)
+scale = Vector2(0.9999823, 0.9999823)
 
 [node name="Torso" parent="Player/Skeleton2D/Hip" index="0" unique_id=1742037786]
 scale = Vector2(1, 1)
@@ -143,22 +159,22 @@ scale = Vector2(1, 1)
 scale = Vector2(1, 1)
 
 [node name="LShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" index="1" unique_id=1068731601]
-scale = Vector2(0.9999987, 0.9999987)
+scale = Vector2(0.9999932, 0.9999932)
 
 [node name="LArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/LShoulder" index="0" unique_id=31474933]
-scale = Vector2(0.99999976, 0.99999976)
+scale = Vector2(0.99999475, 0.99999475)
 
 [node name="RShoulder" parent="Player/Skeleton2D/Hip/Torso/UpperTorso" index="2" unique_id=1668157178]
-scale = Vector2(0.9999985, 0.9999985)
+scale = Vector2(0.99999845, 0.99999845)
 
 [node name="RArm" parent="Player/Skeleton2D/Hip/Torso/UpperTorso/RShoulder" index="0" unique_id=702959334]
 scale = Vector2(0.9999978, 0.9999978)
 
 [node name="LHip" parent="Player/Skeleton2D/Hip" index="1" unique_id=1380781554]
-scale = Vector2(0.99999976, 0.99999976)
+scale = Vector2(0.99999964, 0.99999964)
 
 [node name="LLeg" parent="Player/Skeleton2D/Hip/LHip" index="0" unique_id=1228076491]
-scale = Vector2(0.999993, 0.999993)
+scale = Vector2(0.99998426, 0.99998426)
 
 [node name="LShin" parent="Player/Skeleton2D/Hip/LHip/LLeg" index="0" unique_id=559136609]
 scale = Vector2(1, 1)
@@ -167,7 +183,7 @@ scale = Vector2(1, 1)
 scale = Vector2(1, 1)
 
 [node name="RHip" parent="Player/Skeleton2D/Hip" index="2" unique_id=1132701493]
-scale = Vector2(0.9999996, 0.9999996)
+scale = Vector2(0.99999964, 0.99999964)
 
 [node name="RLeg" parent="Player/Skeleton2D/Hip/RHip" index="0" unique_id=1294378950]
 scale = Vector2(0.9999987, 0.9999987)
@@ -180,6 +196,7 @@ scale = Vector2(1, 1)
 
 [node name="Akzi" parent="." unique_id=1609659097 instance=ExtResource("10_w02vn")]
 position = Vector2(5060, -121)
+headTexture = ExtResource("11_odvi0")
 
 [node name="CollectibleAquisition" type="CanvasLayer" parent="." unique_id=699767690]
 process_mode = 3

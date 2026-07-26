@@ -39,7 +39,7 @@ var CollectibleNameOnAquisition : Array[String] = [
 	"Board - Tell the developers to add this!",
 	"Hi Jump - hold Z for even longer to jump high",
 	"Fire Suit - Makes you immune to fire",
-	"Spin Slash - Tell the developers to add this!",
+	"Spin Slash - Jump with your sword equipped and press Z to perform a spin attack",
 	"Slide - Tell the developers to add this!",
 	"Zip - You shouldn't be able to obtain this one yet - contact the devs!",
 	"Gun - This item should be unobtainable. Please contact the developers!",

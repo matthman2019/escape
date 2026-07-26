@@ -181,6 +181,7 @@ var attackHeld: float = 0
 func _tallyAttackHoldTime(_delta: float):
 	# deactivate any boost charge
 	boostChargeLevel = 0
+	auraColor = Color.BLACK
 	boostHeld = 0
 	if attacking:
 		return
@@ -477,6 +478,16 @@ func _unequipSword():
 	backSword.visible = true
 	sword.visible = false
 
+## Manages health
+func _manageHealth(delta: float):
+	_checkHealth()
+	_doRegen(delta)
+## If mini man hasn't been hurt in 10 seconds, start regeneration.
+func _doRegen(delta: float):
+	timeSinceHurt += delta
+	if timeSinceHurt < 10:
+		return
+	health += (timeSinceHurt-10) * delta
 ## Checks if mini man has run out of health, and calls _die() if necessary.
 func _checkHealth():
 	if health <= 0:
@@ -585,13 +596,13 @@ func _updateUI():
 	UI.setHealthBar(health)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	queue_redraw()
 	if Engine.is_editor_hint():
 		return
 	_processAnimations()
 	_updateUI()
-	_checkHealth()
+	_manageHealth(delta)
 
 # thanks gemini!
 func _isValueInRange(value: float, center: float, margin: float) -> bool:
@@ -683,7 +694,8 @@ func _draw() -> void:
 		if parentBone.name == "Neck":
 			if drawAura:
 				draw_circle(startingPos, 25, auraColor)
-			draw_circle(startingPos, 20, Color.BLACK, true, -1.0, true)
+			#draw_circle(startingPos, 20, Color.BLACK, true, -1.0, true)
+			draw_texture(headTexture, startingPos - headTextureOffset)
 		# fists
 		elif (parentBone.name == "LForearm" or parentBone.name == "RForearm") and fists:
 			draw_circle(startingPos, 9, Color.BLACK, true, -1.0, true)

@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://cac18yxl7ql0g"]
+
+[ext_resource type="Script" uid="uid://bpdomoxhskaa0" path="res://Scenes/Enemies/Enemy.gd" id="1_ip36a"]
+[ext_resource type="Texture2D" uid="uid://8axle05rslvv" path="res://Assets/Images/heads/Goon.svg" id="2_ein3r"]
+[ext_resource type="AnimationLibrary" uid="uid://cvvdkwqlpb5oj" path="res://Scenes/Enemies/goonAnimations.res" id="3_71dnc"]
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_vjlsw"]
+target_nodepath = NodePath("../IK Targets/LFoot")
+tip_nodepath = NodePath("Hip/LHip/LLeg/LShin/LFoot")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 10
+joint_data/0/bone2d_node = NodePath("Hip/LHip")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 74.05695
+joint_data/0/constraint_angle_max = 256.978
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 11
+joint_data/1/bone2d_node = NodePath("Hip/LHip/LLeg")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 160.457
+joint_data/1/constraint_angle_max = 347.65695
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 12
+joint_data/2/bone2d_node = NodePath("Hip/LHip/LLeg/LShin")
+joint_data/2/rotate_from_joint = false
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = -49.465984
+joint_data/2/constraint_angle_max = 79.99997
+joint_data/2/constraint_angle_invert = true
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_eoajc"]
+target_nodepath = NodePath("../IK Targets/RFoot")
+tip_nodepath = NodePath("Hip/RHip/RLeg/RShin/RFoot")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 14
+joint_data/0/bone2d_node = NodePath("Hip/RHip")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -90.514
+joint_data/0/constraint_angle_max = 109.02897
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 15
+joint_data/1/bone2d_node = NodePath("Hip/RHip/RLeg")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 160.457
+joint_data/1/constraint_angle_max = 347.65695
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+joint_data/2/bone_index = 16
+joint_data/2/bone2d_node = NodePath("Hip/RHip/RLeg/RShin")
+joint_data/2/rotate_from_joint = false
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = -49.465984
+joint_data/2/constraint_angle_max = 79.99997
+joint_data/2/constraint_angle_invert = true
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_uknxx"]
+target_nodepath = NodePath("../IK Targets/LArm")
+tip_nodepath = NodePath("Hip/Torso/UpperTorso/LShoulder/LArm/LForearm")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 4
+joint_data/0/bone2d_node = NodePath("Hip/Torso/UpperTorso/LShoulder")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = false
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 5
+joint_data/1/bone2d_node = NodePath("Hip/Torso/UpperTorso/LShoulder/LArm")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -16.022
+joint_data/1/constraint_angle_max = 125.48599
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_ocylk"]
+target_nodepath = NodePath("../IK Targets/RArm")
+tip_nodepath = NodePath("Hip/Torso/UpperTorso/RShoulder/RArm/RForearm")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 7
+joint_data/0/bone2d_node = NodePath("Hip/Torso/UpperTorso/RShoulder")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = false
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 8
+joint_data/1/bone2d_node = NodePath("Hip/Torso/UpperTorso/RShoulder/RArm")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = -160.457
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_sv1kt"]
+target_nodepath = NodePath("../IK Targets/Back")
+tip_nodepath = NodePath("Hip/Torso/UpperTorso/Neck")
+ccdik_data_chain_length = 3
+joint_data/0/bone_index = 0
+joint_data/0/bone2d_node = NodePath("Hip")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = -324.05887
+joint_data/0/constraint_angle_max = 347.42795
+joint_data/0/constraint_angle_invert = true
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = false
+joint_data/1/bone_index = 1
+joint_data/1/bone2d_node = NodePath("Hip/Torso")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 49.371994
+joint_data/1/constraint_angle_max = 356.34296
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = false
+joint_data/2/bone_index = 2
+joint_data/2/bone2d_node = NodePath("Hip/Torso/UpperTorso")
+joint_data/2/rotate_from_joint = false
+joint_data/2/enable_constraint = true
+joint_data/2/constraint_angle_min = 41.448
+joint_data/2/constraint_angle_max = 358.8569
+joint_data/2/constraint_angle_invert = true
+joint_data/2/constraint_in_localspace = true
+joint_data/2/editor_draw_gizmo = true
+editor/draw_gizmo = false
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_lnvod"]
+modification_count = 5
+modifications/0 = SubResource("SkeletonModification2DCCDIK_vjlsw")
+modifications/1 = SubResource("SkeletonModification2DCCDIK_eoajc")
+modifications/2 = SubResource("SkeletonModification2DCCDIK_uknxx")
+modifications/3 = SubResource("SkeletonModification2DCCDIK_ocylk")
+modifications/4 = SubResource("SkeletonModification2DCCDIK_sv1kt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i32dn"]
+size = Vector2(44, 186)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v68he"]
+radius = 1088.4705
+
+[node name="Goon" type="CharacterBody2D" unique_id=1884260778]
+collision_layer = 4
+collision_mask = 7
+floor_max_angle = 1.0471976
+script = ExtResource("1_ip36a")
+fists = true
+headTexture = ExtResource("2_ein3r")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=439559604]
+rotation = -0.011455273
+modification_stack = SubResource("SkeletonModificationStack2D_lnvod")
+
+[node name="Hip" type="Bone2D" parent="Skeleton2D" unique_id=1270369882]
+position = Vector2(-6.1035156e-05, 20)
+scale = Vector2(0.99989116, 0.99989116)
+rest = Transform2D(0.9999598, 0.008963583, -0.008963583, 0.9999598, -6.1035156e-05, 20)
+editor_settings/show_bone_gizmo = false
+
+[node name="Torso" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1742037786]
+position = Vector2(6.1035156e-05, -39)
+scale = Vector2(1.0000062, 1.0000062)
+rest = Transform2D(1, -3.019916e-07, 3.019916e-07, 1, 6.1035156e-05, -39)
+editor_settings/show_bone_gizmo = false
+
+[node name="UpperTorso" type="Bone2D" parent="Skeleton2D/Hip/Torso" unique_id=2135270341]
+position = Vector2(0.00012207031, -19)
+scale = Vector2(0.99997, 0.99997)
+rest = Transform2D(1, 1.7484555e-07, -1.7484555e-07, 1, 0.00012207031, -19)
+editor_settings/show_bone_gizmo = false
+
+[node name="Neck" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso" unique_id=769994780]
+position = Vector2(0, -34)
+rest = Transform2D(1, 0, 0, 1, 0, -34)
+
+[node name="LShoulder" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso" unique_id=1068731601]
+rotation = -1.8029082
+scale = Vector2(0.99989456, 0.99989456)
+rest = Transform2D(-0.23003301, -0.9731817, 0.9731817, -0.23003301, 0, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="LArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/LShoulder" unique_id=31474933]
+position = Vector2(-25.44032, -22.6181)
+rotation = 1.8603752
+scale = Vector2(0.9998595, 0.9998595)
+rest = Transform2D(-0.2855423, 0.95834297, -0.95834297, -0.2855423, -25.44032, -22.6181)
+editor_settings/show_bone_gizmo = false
+
+[node name="LForearm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/LShoulder/LArm" unique_id=1773356842]
+position = Vector2(-6.6693316, 24.403894)
+rest = Transform2D(1, 0, 0, 1, -6.6693316, 24.403894)
+editor_settings/show_bone_gizmo = false
+
+[node name="RShoulder" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso" unique_id=1668157178]
+position = Vector2(-0.036743164, -0.047973633)
+rotation = -0.006626952
+scale = Vector2(0.9999345, 0.9999345)
+rest = Transform2D(0.9999543, -0.006626746, 0.006626746, 0.9999543, -0.036743164, -0.047973633)
+editor_settings/show_bone_gizmo = false
+
+[node name="RArm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/RShoulder" unique_id=702959334]
+position = Vector2(15.677861, 30.193943)
+scale = Vector2(0.9999249, 0.9999249)
+rest = Transform2D(0.9999811, 1.7484226e-07, -1.7484226e-07, 0.9999811, 15.677861, 30.193943)
+editor_settings/show_bone_gizmo = false
+
+[node name="RForearm" type="Bone2D" parent="Skeleton2D/Hip/Torso/UpperTorso/RShoulder/RArm" unique_id=1244401233]
+position = Vector2(7.781165, 24.072977)
+rest = Transform2D(1, 0, 0, 1, 7.781165, 24.072977)
+editor_settings/show_bone_gizmo = false
+
+[node name="LHip" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1380781554]
+rotation = -0.15848422
+scale = Vector2(0.9999055, 0.9999055)
+rest = Transform2D(0.9874652, -0.15782121, 0.15782121, 0.9874652, 0, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="LLeg" type="Bone2D" parent="Skeleton2D/Hip/LHip" unique_id=1228076491]
+position = Vector2(-9.998047, 34.97052)
+scale = Vector2(0.9999012, 0.9999012)
+rest = Transform2D(1.0001165, 0, 0, 1.0001165, -9.998047, 34.97052)
+editor_settings/show_bone_gizmo = false
+
+[node name="LShin" type="Bone2D" parent="Skeleton2D/Hip/LHip/LLeg" unique_id=559136609]
+position = Vector2(-16.863478, 29.578644)
+rotation = 0.1611933
+scale = Vector2(0.9999592, 0.9999592)
+rest = Transform2D(0.987033, 0.16049558, -0.16049558, 0.987033, -16.863478, 29.578644)
+editor_settings/show_bone_gizmo = false
+
+[node name="LFoot" type="Bone2D" parent="Skeleton2D/Hip/LHip/LLeg/LShin" unique_id=1786180438]
+position = Vector2(11, 0)
+scale = Vector2(0.9999954, 0.9999954)
+rest = Transform2D(1, 0, 0, 1, 11, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="RHip" type="Bone2D" parent="Skeleton2D/Hip" unique_id=1132701493]
+rotation = 0.005981187
+scale = Vector2(1.0000011, 1.0000011)
+rest = Transform2D(0.99998105, 0.0059811454, -0.0059811454, 0.99998105, 0, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="RLeg" type="Bone2D" parent="Skeleton2D/Hip/RHip" unique_id=1294378950]
+position = Vector2(9.997742, 34.99414)
+rotation = -6.324449e-05
+scale = Vector2(0.99998057, 0.99998057)
+rest = Transform2D(0.9999986, -6.3244406e-05, 6.3244406e-05, 0.9999986, 9.997742, 34.99414)
+editor_settings/show_bone_gizmo = false
+
+[node name="RShin" type="Bone2D" parent="Skeleton2D/Hip/RHip/RLeg" unique_id=800142636]
+position = Vector2(-1.9916091, 32.97964)
+scale = Vector2(0.99999183, 0.99999183)
+rest = Transform2D(0.99999774, 0, 0, 0.99999774, -1.9916091, 32.97964)
+editor_settings/show_bone_gizmo = false
+
+[node name="RFoot" type="Bone2D" parent="Skeleton2D/Hip/RHip/RLeg/RShin" unique_id=1970414343]
+position = Vector2(11, 0)
+scale = Vector2(0.9999999, 0.9999999)
+rest = Transform2D(1, 0, 0, 1, 11, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="IK Targets" type="Node2D" parent="." unique_id=867409102]
+
+[node name="LFoot" type="Node2D" parent="IK Targets" unique_id=56246707]
+position = Vector2(22, 89)
+
+[node name="RFoot" type="Node2D" parent="IK Targets" unique_id=33131577]
+position = Vector2(0, 89)
+
+[node name="LArm" type="Node2D" parent="IK Targets" unique_id=180032384]
+position = Vector2(-14, 20)
+
+[node name="RArm" type="Node2D" parent="IK Targets" unique_id=1821875025]
+position = Vector2(17, 20)
+
+[node name="Back" type="Node2D" parent="IK Targets" unique_id=414425206]
+position = Vector2(0, -72)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1931881164]
+libraries/ = ExtResource("3_71dnc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=345052467]
+shape = SubResource("RectangleShape2D_i32dn")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=327907561]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=757406815]
+visible = false
+shape = SubResource("CircleShape2D_v68he")
